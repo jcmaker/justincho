@@ -35,7 +35,7 @@ export const getProjects = (language: Language): Project[] => {
       result: en
         ? "Reduced grading workload by ~80% (10 hrs → 2 hrs) via automated scoring + rubric feedback."
         : "자동 채점 + 루브릭 피드백으로 채점 시간을 약 80% 절감 (10시간 → 2시간).",
-      demo: { live: "https://quest-on.vercel.app" },
+      demo: { live: "" },
       role: en
         ? "Co-Founder, CTO & Lead Engineer (end-to-end)."
         : "공동창업자, CTO & 리드 엔지니어 (기획~개발~배포 E2E)",
@@ -56,7 +56,7 @@ export const getProjects = (language: Language): Project[] => {
       result: en
         ? "Linear-style tracker: ⌘K command palette, drag-and-drop kanban, cycles, real-time sync, PWA, and a workspace-aware AI agent."
         : "Linear 스타일 트래커: ⌘K 커맨드 팔레트, 드래그앤드롭 칸반, 사이클, 실시간 동기화, PWA, 워크스페이스 인지형 AI 에이전트.",
-      demo: { live: "" },
+      demo: { live: "https://gtec-board.org/" },
       role: en
         ? "Built end-to-end (full-stack + AI integration)."
         : "풀스택 + AI 통합 E2E 구축.",
@@ -76,7 +76,7 @@ export const getProjects = (language: Language): Project[] => {
       result: en
         ? "Used by ~400 students/semester; improved accountability and reduced “unknown usage” cases."
         : "학기당 약 400명 사용; 운영 책임성이 개선되고 “미기록 사용” 사례가 감소했습니다.",
-      demo: { live: "" },
+      demo: { live: "https://design3dprinter.vercel.app/" },
       role: en ? "Built end-to-end (full-stack)." : "풀스택으로 E2E 구축",
       github: "https://github.com/jcmaker/design3dprinter",
       thumbnail: "/3dprinter_shot.png",

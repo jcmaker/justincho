@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# job-application working files (interview prep, humanize drafts) — keep local, not public
+/_workspace/
+
+# Codeit CX-specific resume (private, not for public portfolio)
+/public/resume-cx-ko.html
+/public/justin-cho-resume-cx-ko.pdf

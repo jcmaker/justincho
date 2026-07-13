@@ -53,7 +53,7 @@
     "questOnWhen": "Seoul, Korea · 2025.08 – Present",
     "bullets": [
       "풀스택 AI 평가 SaaS의 기술 딜리버리를 주도해, 대학 기관 파일럿 고객 2곳을 확정하고 3개월 내 프로덕션 준비 수준의 MVP를 출시했습니다.",
-      "복합 사고력을 실시간으로 평가하는 4단계 LLM 오케스트레이션 엔진을 아키텍처링했으며, GPT 기반 데모에서 LangChain과 AWS를 활용한 확장 가능한 프로덕션 인프라로 전환했습니다.",
+      "복합 사고력을 실시간으로 평가하는 4단계 LLM 오케스트레이션 엔진을 아키텍처링했으며, GPT 기반 데모를 LangChain 기반의 확장 가능한 프로덕션 인프라로 전환했습니다.",
       "학술기관 대상 라이브 AI 시험을 성공적으로 운영하며 무중단(Zero-downtime) 운영을 유지했고, 자동 루브릭 기반 채점으로 채점 업무를 약 80% 절감했습니다 (10시간 → 2시간).",
       "KTVF(Korea Technology Venture Foundation) 주관 '2026 Startup Level Up Project' Top 12 Finalist에 선정되었습니다."
     ]
