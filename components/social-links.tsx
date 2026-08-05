@@ -11,7 +11,7 @@ const links = [
 
 export function SocialLinks() {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1">
       {links.map(({ href, label, Icon }) => (
         <Link
           key={label}
@@ -19,7 +19,7 @@ export function SocialLinks() {
           target={href.startsWith("mailto:") ? undefined : "_blank"}
           rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
           aria-label={label}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-gray-500 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <Icon size={18} aria-hidden />
         </Link>

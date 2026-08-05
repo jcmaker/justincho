@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import {
   getProject,
   getUi,
@@ -81,13 +82,16 @@ export default async function ProjectPage({
   return (
     <div className="min-h-screen py-6 md:py-12">
       <div className="mx-auto max-w-[800px] px-4 md:px-8">
-        <Link
-          href={`/${locale}`}
-          className="mb-8 inline-flex min-h-11 items-center text-gray-400 transition hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <ArrowLeft size={20} className="mr-2" aria-hidden />
-          {ui.labels.backToHome}
-        </Link>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href={`/${locale}`}
+            className="inline-flex min-h-11 items-center text-gray-400 transition hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ArrowLeft size={20} className="mr-2" aria-hidden />
+            {ui.labels.backToHome}
+          </Link>
+          <LocaleSwitcher locale={locale} />
+        </div>
 
         <header className="mb-10">
           <div className="mb-3 flex flex-wrap gap-2">

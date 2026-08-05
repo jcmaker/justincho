@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
-import { LocaleSwitcher } from "@/components/locale-switcher";
 import {
   getPersonJsonLd,
   getUi,
@@ -113,9 +112,6 @@ export default async function LocaleLayout({
         >
           {t.skipToContent}
         </a>
-        <div className="fixed top-4 right-4 z-40 md:top-6 md:right-6">
-          <LocaleSwitcher locale={locale} />
-        </div>
         {children}
       </body>
     </html>

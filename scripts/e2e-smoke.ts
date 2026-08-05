@@ -26,7 +26,7 @@ async function main() {
 
   // language switch keeps project
   await page.goto(`${base}/en/projects/quest-on`, { waitUntil: "networkidle" });
-  await page.getByRole("link", { name: "한글" }).click();
+  await page.getByRole("switch", { name: "Switch to Korean" }).click();
   await page.waitForURL("**/ko/projects/quest-on");
 
   // resume links

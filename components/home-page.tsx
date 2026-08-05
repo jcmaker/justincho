@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ProjectCard } from "@/components/project-card";
 import { SocialLinks } from "@/components/social-links";
 import {
@@ -37,10 +38,8 @@ export default async function HomePage({
   const resumePath = RESUME_FILES[locale];
 
   const nav = [
-    { id: "outcomes", label: ui.sections.outcomes },
     { id: "projects", label: ui.sections.projects },
     { id: "experience", label: ui.sections.experience },
-    { id: "how", label: ui.sections.how },
     { id: "skills", label: ui.sections.skills },
     { id: "contact", label: ui.sections.contact },
   ];
@@ -48,38 +47,37 @@ export default async function HomePage({
   return (
     <div className="min-h-screen">
       <div className="lg:flex lg:min-h-screen">
-        <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[40%] lg:max-w-[480px] lg:flex-col lg:justify-between px-6 py-10 md:px-10 lg:px-12 lg:py-16">
-          <div>
-            <div className="mb-5 h-16 w-16 overflow-hidden rounded-full md:h-20 md:w-20">
+        <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[40%] lg:max-w-[480px] lg:flex-col lg:overflow-hidden px-6 py-8 md:px-10 lg:px-12 lg:py-10">
+          <div className="min-w-0">
+            <div className="mb-4 h-14 w-14 overflow-hidden rounded-full md:h-16 md:w-16">
               <Image
                 src="/profile.jpeg"
                 alt={locale === "ko" ? PROFILE.nameKo : PROFILE.nameEn}
-                width={80}
-                height={80}
+                width={64}
+                height={64}
                 className="h-full w-full object-cover"
                 priority
               />
             </div>
 
-            <p className="text-sm tracking-wide text-gray-400">{ui.eyebrow}</p>
-            <h1 className="mt-2 text-4xl font-bold leading-tight lg:text-5xl">
+            <p className="text-xs tracking-wide text-gray-400 md:text-sm">
+              {ui.eyebrow}
+            </p>
+            <h1 className="mt-1.5 text-3xl font-bold leading-tight lg:text-4xl">
               {locale === "ko" ? PROFILE.nameKo : PROFILE.nameEn}
             </h1>
-            <p className="mt-3 text-lg text-gray-300 md:text-xl">
+            <p className="mt-2 text-base leading-snug text-gray-300 md:text-lg">
               {ui.headline}
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-pretty text-gray-400 md:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-pretty text-gray-400">
               {ui.description}
             </p>
-            <p className="mt-3 text-sm text-gray-500 md:text-base">
-              {ui.availability}
-            </p>
-            <p className="mt-2 text-sm text-gray-500">{ui.hiring}</p>
+            <p className="mt-2 text-sm text-gray-500">{ui.availability}</p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <a
                 href="#projects"
-                className="inline-flex min-h-11 items-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-10 items-center rounded-lg bg-white px-3.5 py-2 text-sm font-medium text-black transition hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {ui.ctaPrimary}
               </a>
@@ -87,28 +85,34 @@ export default async function HomePage({
                 href={resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-lg border border-white/15 px-4 py-2 text-sm text-gray-200 transition hover:border-white/25 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-10 items-center rounded-lg border border-white/15 px-3.5 py-2 text-sm text-gray-200 transition hover:border-white/25 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {ui.ctaResume}
               </a>
               <a
                 href={resumePath}
                 download
-                className="inline-flex min-h-11 items-center rounded-lg border border-white/15 px-4 py-2 text-sm text-gray-200 transition hover:border-white/25 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-10 items-center rounded-lg border border-white/15 px-3.5 py-2 text-sm text-gray-200 transition hover:border-white/25 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {ui.ctaDownload}
               </a>
             </div>
 
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <SocialLinks />
+              <div className="hidden h-4 w-px bg-white/[0.1] sm:block" />
+              <LocaleSwitcher locale={locale} />
+            </div>
+
             <nav
-              className="mt-10 hidden flex-col gap-4 lg:flex"
+              className="mt-7 hidden flex-col gap-2.5 [@media(min-height:860px)]:lg:flex"
               aria-label={ui.navAria}
             >
               {nav.map((item, index) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="group flex min-h-11 items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="group flex items-center gap-3 py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span className="text-xs text-gray-500">
                     {String(index + 1).padStart(2, "0")}
@@ -120,11 +124,6 @@ export default async function HomePage({
                 </a>
               ))}
             </nav>
-          </div>
-
-          <div className="mt-10 space-y-4 lg:mt-0">
-            <div className="h-px w-full bg-white/[0.06]" />
-            <SocialLinks />
           </div>
         </aside>
 
