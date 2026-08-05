@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Justin Cho — Portfolio
 
-## Getting Started
+Personal portfolio and resume site for **Justin Cho / 조준형**, positioned as an **AI Product Engineer**.
 
-First, run the development server:
+Live: [justincho.dev](https://justincho.dev/)
+
+## Stack
+
+- Next.js 15 App Router
+- TypeScript
+- Tailwind CSS 4
+- Biome
+
+## Content source of truth
+
+All public copy, metrics, projects, experience, awards, and resume text live under `content/`:
+
+- `content/shared.ts` — identity, URLs, verified metrics
+- `content/projects.ts` — case studies
+- `content/copy.ts` — UI/experience/awards/skills/resume summary
+- `content/index.ts` — accessors
+- `docs/evidence-ledger.md` — claim verification ledger
+- `docs/portfolio-audit.md` — pre-change audit
+
+Website pages and PDF resumes both consume this content. Do **not** edit PDF binaries by hand.
+
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) (redirects to `/en` or `/ko`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Purpose |
+|---|---|
+| `npm run lint` | Biome check |
+| `npm run types` | `tsc --noEmit` |
+| `npm run build` | Production build |
+| `npm run test:content` | Content parity / claim guards |
+| `npm run resume:generate` | Rebuild `public/resume*.html` + PDFs via Playwright |
+| `npm run resume:verify` | Assert 1-page A4 PDFs + required strings |
+| `npm run test:e2e` | Smoke E2E (requires `npm run start` or `PLAYWRIGHT_BASE_URL`) |
+| `npm test` | Content tests + resume verify |
 
-## Learn More
+### Resume generation
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx playwright install chromium   # once
+npm run resume:generate
+npm run resume:verify
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Outputs:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `public/justin-cho-resume.pdf`
+- `public/justin-cho-resume-ko.pdf`
+- `public/resume.html` / `public/resume-ko.html` (print sources)
 
-## Deploy on Vercel
+## Locales
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/en`, `/ko`
+- `/en/projects/[slug]`, `/ko/projects/[slug]`
+- `html lang` matches locale
+- Alternates / hreflang via Next metadata
+- `sitemap.xml` and `robots.txt` generated from App Router
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment
+
+Copy `.env.example`:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://justincho.dev
+```

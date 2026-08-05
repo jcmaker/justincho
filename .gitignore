@@ -46,3 +46,6 @@ next-env.d.ts
 # Codeit CX-specific resume (private, not for public portfolio)
 /public/resume-cx-ko.html
 /public/justin-cho-resume-cx-ko.pdf
+
+# Local Claude worktrees / scratch
+.claude/

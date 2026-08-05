@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Justin Cho — Resume</title>
+    <title>Justin Cho — AI Product Engineer</title>
     <style>
       :root {
         --ink: #14161a;
@@ -14,11 +14,10 @@
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
-        font-family: -apple-system, "Helvetica Neue", Arial, "Apple SD Gothic Neo",
-          "Malgun Gothic", sans-serif;
+        font-family: -apple-system, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
         color: var(--ink);
-        font-size: 10.5px;
-        line-height: 1.5;
+        font-size: 10.2px;
+        line-height: 1.45;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -26,40 +25,40 @@
         width: 210mm;
         min-height: 297mm;
         margin: 0 auto;
-        padding: 14mm 15mm;
+        padding: 12mm 14mm;
       }
-      header { border-bottom: 2px solid var(--accent); padding-bottom: 9px; margin-bottom: 12px; }
-      h1 { font-size: 24px; margin: 0 0 3px; letter-spacing: -0.3px; }
-      .role { font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
-      .contact { font-size: 9.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+      header { border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 10px; }
+      h1 { font-size: 24px; margin: 0 0 2px; letter-spacing: -0.3px; }
+      .role { font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 0 0 2px; }
+      .sub { font-size: 9.8px; color: var(--muted); margin: 0 0 6px; }
+      .contact { font-size: 9.8px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
       .contact a { color: var(--muted); text-decoration: none; }
       .contact span.sep { color: var(--line); }
       h2 {
-        font-size: 10px;
+        font-size: 10.5px;
         text-transform: uppercase;
-        letter-spacing: 1.4px;
         color: var(--accent);
         border-bottom: 1px solid var(--line);
         padding-bottom: 3px;
-        margin: 15px 0 8px;
+        margin: 11px 0 6px;
+        font-weight: 800;
       }
       .summary { color: var(--muted); margin: 0; }
-      .job { margin-bottom: 10px; }
       .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
       .job-title { font-weight: 700; font-size: 11px; }
-      .job-meta { color: var(--muted); font-size: 9.5px; white-space: nowrap; }
+      .job-meta { color: var(--muted); font-size: 9.8px; white-space: nowrap; }
       ul { margin: 4px 0 0; padding-left: 15px; }
       li { margin-bottom: 2.5px; }
       .proj { margin-bottom: 7px; }
       .proj-name { font-weight: 700; }
       .proj-stack { color: var(--muted); }
-      .proj-link { color: var(--muted); font-size: 9px; }
-      .skills-grid { display: grid; grid-template-columns: 92px 1fr; gap: 3px 10px; }
+      .proj-link { color: var(--muted); font-size: 9.5px; }
+      .skills-grid { display: grid; grid-template-columns: 110px 1fr; gap: 3px 10px; }
       .skills-grid .k { font-weight: 700; }
       .skills-grid .v { color: var(--muted); }
-      .awards li { color: var(--ink); }
       .awards .yr { display: inline-block; min-width: 34px; font-weight: 700; }
-      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+      .two { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0 22px; }
+      .edu-note { color: var(--muted); margin: 2px 0 0; }
       @page { size: A4; margin: 0; }
     </style>
   </head>
@@ -67,7 +66,8 @@
     <div class="page">
       <header>
         <h1>Justin Cho</h1>
-        <p class="role">Software Engineer · Startup Co-Founder</p>
+        <p class="role">AI Product Engineer</p>
+        <p class="sub">Full-stack · Applied AI · B2B SaaS</p>
         <div class="contact">
           <span>Seoul, South Korea</span><span class="sep">|</span>
           <a href="mailto:jcmaker0627@gmail.com">jcmaker0627@gmail.com</a><span class="sep">|</span>
@@ -78,91 +78,80 @@
       </header>
 
       <section>
-        <h2>Summary</h2>
-        <p class="summary">
-          Full-stack software engineer and startup co-founder. I ship fast, prove
-          with live links, and measure by what changed — not what was built. I work
-          end-to-end across AI/LLM product engineering, real-time web apps, mobile,
-          and embedded systems, and I'm drawn to the everyday friction people tolerate
-          — then I build to remove it.
-        </p>
+        <h2>SUMMARY</h2>
+        <p class="summary">AI Product Engineer and startup co-founder who turns operational problems into deployed full-stack AI products. Built Quest-On end-to-end and operated it in live university exams, reducing grading work by approximately 80%. Also shipped a campus operations system used by around 400 students per semester. Experienced in TypeScript/Next.js, Python, PostgreSQL/Supabase, and LLM application architecture.</p>
       </section>
 
       <section>
-        <h2>Experience</h2>
+        <h2>EXPERIENCE</h2>
         <div class="job">
           <div class="job-head">
-            <span class="job-title">Quest-On — Co-Founder, CTO &amp; Lead Engineer</span>
+            <span class="job-title">Quest-On — Co-Founder &amp; Lead Product Engineer</span>
             <span class="job-meta">Seoul, Korea · Aug 2025 – Present</span>
           </div>
           <ul>
-            <li>Spearheaded the technical delivery of a full-stack AI assessment SaaS, securing 2 confirmed academic pilot clients and launching a production-ready MVP within 3 months.</li>
-            <li>Architected a 4-stage LLM orchestration engine to evaluate complex reasoning in real time; transitioned the system from a GPT-based demo to scalable production infrastructure leveraging LangChain.</li>
-            <li>Executed live AI-powered exams for academic institutions with zero-downtime operations, reducing grading workload by ~80% (10 hrs → 2 hrs) through automated rubric-based scoring.</li>
+            <li>Owned end-to-end product engineering for an AI assessment SaaS, translating academic assessment workflows into a production-ready product within three months.</li><li>Designed and implemented the full-stack system across exam authoring, submissions, role-based access, AI-assisted rubric evaluation, and result review using Next.js, PostgreSQL/Supabase, Clerk, and an OpenAI-powered evaluation layer.</li><li>Partnered with the business-development co-founder and academic users to convert deployment requirements into product functionality and operated the platform during live university exams.</li><li>Reduced grading work from approximately 10 hours to 2 hours through automated rubric-based evaluation and structured feedback.</li>
           </ul>
         </div>
       </section>
 
       <section>
-        <h2>Selected Projects</h2>
-        <div class="proj">
-          <span class="proj-name">GTEC Board</span> — Real-time, multi-tenant AI issue tracker (Linear-style).
-          <span class="proj-stack">Next.js, Convex (real-time sync + live presence), Clerk (auth + billing), Vercel AI SDK (org-scoped AI agent), Tailwind, PWA. Cmd+K command palette, drag-and-drop kanban, cycles.</span>
-          <span class="proj-link">gtec-board.org · github.com/jcmaker/GtecBoard</span>
+        <h2>SELECTED PROJECTS</h2>
+        
+      <div class="proj">
+        <div><span class="proj-name">3D Printer Management System</span> — Campus operations system used by ~400 students per semester</div>
+        <div class="proj-stack">Full-stack builder (solo) · ~400 — Students per semester</div>
+        <div class="proj-stack">Tech: Next.js, React, Tailwind CSS</div>
+        <div class="proj-link">https://design3dprinter.vercel.app/ · https://github.com/jcmaker/design3dprinter</div>
+      </div>
+      <div class="proj">
+        <div><span class="proj-name">GTEC Board</span> — AI-assisted project management platform for campus and product teams</div>
+        <div class="proj-stack">Built end-to-end (full-stack + AI integration) · Live — Deployed multi-tenant beta with AI agent</div>
+        <div class="proj-stack">Tech: Next.js, Convex, Clerk, Vercel AI SDK</div>
+        <div class="proj-link">https://gtec-board.org/</div>
+      </div>
+      <div class="proj">
+        <div><span class="proj-name">PRD Maker</span> — Open-source workflow tool for AI coding agents</div>
+        <div class="proj-stack">Author &amp; maintainer · 6 — GitHub stars (snapshot)</div>
+        <div class="proj-stack">Tech: Python, Markdown, Claude Code, Codex</div>
+        <div class="proj-link">https://github.com/jcmaker/prd-maker</div>
+      </div>
+      <div class="proj">
+        <div><span class="proj-name">Clear Box / DashPi (In progress)</span> — Offline-first Raspberry Pi accident-analysis system</div>
+        <div class="proj-stack">Team contributor / product &amp; systems exploration · WIP — In progress — not production impact</div>
+        <div class="proj-stack">Tech: Raspberry Pi, YOLO, ByteTrack</div>
+        <div class="proj-link">https://github.com/jcmaker/DashPi</div>
+      </div>
+      </section>
+
+      <section>
+        <h2>EDUCATION</h2>
+        <div class="job-head">
+          <span class="job-title">Gyeonggi University of Science and Technology</span>
+          <span class="job-meta">2023 – Present</span>
         </div>
-        <div class="proj">
-          <span class="proj-name">Quest-On</span> — AI interactive exam platform.
-          <span class="proj-stack">Next.js, Supabase (Postgres + Auth/RLS), LangChain.</span>
-        </div>
-        <div class="proj">
-          <span class="proj-name">3D Printer Management System</span> — Campus-wide operations tool used by ~400 students/semester.
-          <span class="proj-stack">React, Next.js, real-time monitoring + queue + professor dashboard.</span>
-          <span class="proj-link">design3dprinter.vercel.app · github.com/jcmaker/design3dprinter</span>
-        </div>
-        <div class="proj">
-          <span class="proj-name">Persona Engine</span> — Dockerized full-stack AI persona engine.
-          <span class="proj-stack">FastAPI + PostgreSQL + React/Three.js (3D) + nginx, orchestrated via Docker Compose.</span>
-          <span class="proj-link">github.com/jcmaker/persona-engine</span>
-        </div>
-        <div class="proj">
-          <span class="proj-name">prd-maker</span> — Open-source PRD generator for AI coding agents. Guides the user through a step-by-step interview and produces an executable PRD.md, adapting question depth to the user's experience level.
-          <span class="proj-stack">Claude Code Plugin, Codex Plugin, Agent Skills, Python, Markdown.</span>
-          <span class="proj-link">github.com/jcmaker/prd-maker</span>
-        </div>
-        <div class="proj">
-          <span class="proj-name">ESP8266 Motor Web Control</span> — IoT firmware (C++) that serves a web UI to drive DC motors via PWM over a device-hosted Wi-Fi access point.
-          <span class="proj-link">github.com/jcmaker/esp8266-ap-dc-motor-web-control</span>
-        </div>
+        <div>Department of Design Engineering</div>
+        <p class="edu-note">Interdisciplinary coursework across product design, digital fabrication, embedded systems, and software prototyping.</p>
       </section>
 
       <div class="two">
         <section>
-          <h2>Skills</h2>
+          <h2>TECHNICAL SKILLS</h2>
           <div class="skills-grid">
-            <div class="k">Languages</div>
-            <div class="v">TypeScript, JavaScript, Python, Java, C/C++, SQL</div>
-            <div class="k">Frontend</div>
-            <div class="v">Next.js, React, React Native/Expo, TailwindCSS, shadcn/ui, Three.js</div>
-            <div class="k">Backend/Data</div>
-            <div class="v">Supabase, PostgreSQL, Convex, Prisma, FastAPI, Node.js</div>
-            <div class="k">AI/LLM</div>
-            <div class="v">OpenAI API, LangChain, Vercel AI SDK</div>
-            <div class="k">AI Dev Tools</div>
-            <div class="v">Claude Code (agentic AI-assisted development)</div>
-            <div class="k">Infra/Tools</div>
-            <div class="v">Docker, Vercel, Git, Biome</div>
-          </div>
+      <div class="k">Core Engineering</div>
+      <div class="v">TypeScript, JavaScript, Python, SQL</div>
+      <div class="k">Product &amp; Frontend</div>
+      <div class="v">Next.js, React, React Native / Expo, Tailwind CSS, Three.js</div>
+      <div class="k">Backend &amp; Data</div>
+      <div class="v">Node.js, FastAPI, PostgreSQL, Supabase, Convex, Prisma</div>
+      <div class="k">Applied AI</div>
+      <div class="v">LLM orchestration, OpenAI API, Vercel AI SDK, Rubric-based evaluation</div>
+      <div class="k">Infrastructure</div>
+      <div class="v">Docker, Vercel, Git</div></div>
         </section>
-
         <section>
-          <h2>Awards</h2>
-          <ul class="awards">
-            <li><span class="yr">2026</span> Grand Prize, AI-based Gyeonggi Local Creator Startup Competition</li>
-            <li><span class="yr">2026</span> Top 12 Finalist, '2026 Startup Level Up Project' — KTVF</li>
-            <li><span class="yr">2025</span> Final Round, SNAAC (Seoul National University Accelerator)</li>
-            <li><span class="yr">2025</span> Final Round, Startup Express (Korea University)</li>
-            <li><span class="yr">2019</span> 1st Place, Web Service Development Competition — KoreaIT Academy</li>
-          </ul>
+          <h2>AWARDS</h2>
+          <ul class="awards"><li><span class="yr">2026</span> Grand Prize — AI-based Gyeonggi Local Creator Startup Competition</li><li><span class="yr">2026</span> KTVF — Top 12 Finalist, 2026 Startup Level Up Project</li><li><span class="yr">2025</span> SNAAC (Seoul National University Accelerator) — Final Round</li><li><span class="yr">2025</span> Startup Express (Korea University) — Final Round</li></ul>
         </section>
       </div>
     </div>
