@@ -1,0 +1,103 @@
+export type Language = "en" | "ko";
+
+export type ProjectStatus =
+  | "production"
+  | "beta"
+  | "open-source"
+  | "in-progress"
+  | "archived";
+
+export type ImpactScope = "individual" | "team" | "product";
+
+export type LocalizedString = Record<Language, string>;
+
+export type ImpactMetric = {
+  value: string;
+  label: LocalizedString;
+  scope: ImpactScope;
+};
+
+export type Decision = {
+  title: LocalizedString;
+  context: LocalizedString;
+  decision: LocalizedString;
+  tradeoff: LocalizedString;
+};
+
+export type ProjectScreenshot = {
+  src: string;
+  alt: LocalizedString;
+  caption?: LocalizedString;
+};
+
+export type ProjectCaseStudy = {
+  slug: string;
+  featured: boolean;
+  additional?: boolean;
+  lab?: boolean;
+  name: LocalizedString;
+  status: ProjectStatus;
+  category: LocalizedString;
+  oneLine: LocalizedString;
+  summary: LocalizedString;
+  timeline?: LocalizedString;
+  team?: LocalizedString;
+  role: LocalizedString;
+  ownership: LocalizedString[];
+  users: LocalizedString[];
+  context: LocalizedString;
+  problem: LocalizedString;
+  constraints: LocalizedString[];
+  discovery?: LocalizedString[];
+  solution: LocalizedString;
+  architecture?: {
+    summary: LocalizedString;
+    components: LocalizedString[];
+  };
+  decisions: Decision[];
+  deployment?: LocalizedString;
+  operations?: LocalizedString[];
+  impact: ImpactMetric[];
+  lessons?: LocalizedString[];
+  technologies: string[];
+  cardTechnologies: string[];
+  screenshots: ProjectScreenshot[];
+  links: {
+    live?: string;
+    github?: string;
+  };
+};
+
+export type ExperienceItem = {
+  id: string;
+  title: LocalizedString;
+  when: LocalizedString;
+  bullets: LocalizedString[];
+};
+
+export type Award = {
+  year: string;
+  name: LocalizedString;
+  priority: number;
+  resume?: boolean;
+};
+
+export type SkillGroup = {
+  id: string;
+  label: LocalizedString;
+  items: string[];
+};
+
+export type Capability = {
+  id: string;
+  title: LocalizedString;
+  body: LocalizedString;
+};
+
+export type Outcome = {
+  id: string;
+  value: string;
+  label: LocalizedString;
+  detail: LocalizedString;
+  scope: ImpactScope;
+};
