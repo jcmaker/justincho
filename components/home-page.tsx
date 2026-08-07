@@ -213,11 +213,7 @@ export default async function HomePage({
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-sm text-gray-500">
-              {locale === "ko"
-                ? "에이전틱 코딩 도구로 구현·리뷰를 가속하되, 테스트·diff 검토·수락 기준은 명시적으로 유지합니다."
-                : "Use agentic coding tools for implementation and review while retaining explicit test, diff-review, and acceptance criteria."}
-            </p>
+            <p className="mt-4 text-sm text-gray-500">{ui.howNote}</p>
           </section>
 
           <section id="additional" className="mb-16 scroll-mt-16">

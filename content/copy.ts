@@ -137,7 +137,7 @@ export const awards: Award[] = [
     resume: true,
     name: {
       en: "Grand Prize — AI-based Gyeonggi Local Creator Startup Competition",
-      ko: "AI 기반 경기도형 로컬크리에이터 실전창업 경진대회 대상",
+      ko: "AI 기반 경기도형 로컬크리에이터 실전창업 경진대회 — 대상",
     },
   },
   {
@@ -145,31 +145,22 @@ export const awards: Award[] = [
     priority: 2,
     resume: true,
     name: {
-      en: "KTVF — Top 12 Finalist, 2026 Startup Level Up Project",
-      ko: "KTVF — 2026 Startup Level Up Project Top 12 Finalist",
+      en: "AX Talent War — Top 10% AI Talent Selection",
+      ko: "AX 인재전쟁 — 상위 10% AI 인재 선정",
     },
   },
   {
     year: "2026",
     priority: 3,
-    resume: false,
+    resume: true,
     name: {
-      en: "Jocoding AX Talent War — Top 10%",
-      ko: "조코딩 AX인재전쟁 — 상위 10%",
-    },
-  },
-  {
-    year: "2026",
-    priority: 4,
-    resume: false,
-    name: {
-      en: "Krafton × Olive Young Cofathon — Participant",
-      ko: "크래프톤 × 올리브영 Cofathon — 참가",
+      en: "KTVF Startup Level Up Project — Top 12 Finalist",
+      ko: "KTVF Startup Level Up Project — Top 12 Finalist",
     },
   },
   {
     year: "2025",
-    priority: 5,
+    priority: 4,
     resume: true,
     name: {
       en: "SNAAC (Seoul National University Accelerator) — Final Round",
@@ -178,7 +169,7 @@ export const awards: Award[] = [
   },
   {
     year: "2025",
-    priority: 6,
+    priority: 5,
     resume: true,
     name: {
       en: "Startup Express (Korea University) — Final Round",
@@ -187,11 +178,11 @@ export const awards: Award[] = [
   },
   {
     year: "2019",
-    priority: 7,
-    resume: false,
+    priority: 6,
+    resume: true,
     name: {
       en: "KoreaIT Academy — Web Service Development Competition 1st Place",
-      ko: "KoreaIT Academy — 웹서비스 개발 공모전 1위",
+      ko: "KoreaIT Academy — 웹 서비스 개발대회 1위",
     },
   },
 ];
@@ -227,6 +218,11 @@ export const skillGroups: SkillGroup[] = [
       "Vercel AI SDK",
       "Rubric-based evaluation",
     ],
+  },
+  {
+    id: "ai-coding-tools",
+    label: { en: "AI Coding Tools", ko: "AI 코딩 도구" },
+    items: ["Cursor", "Claude Code", "Codex"],
   },
   {
     id: "infra",
@@ -266,10 +262,12 @@ export const ui = {
       experience: "Experience",
       how: "How I Work",
       education: "Education",
-      awards: "Awards",
+      awards: "Awards & Selections",
       skills: "Technical Skills",
       contact: "Contact",
     },
+    howNote:
+      "Use Cursor, Claude Code, and Codex to accelerate implementation and review while retaining explicit test, diff-review, and acceptance criteria.",
     labels: {
       problem: "Problem",
       users: "Users & stakeholders",
@@ -337,10 +335,12 @@ export const ui = {
       experience: "경력",
       how: "일하는 방식",
       education: "학력",
-      awards: "수상",
+      awards: "수상 및 선정",
       skills: "기술",
       contact: "연락",
     },
+    howNote:
+      "Cursor·Claude Code·Codex로 구현·리뷰를 가속하되, 테스트·diff 검토·수락 기준은 명시적으로 유지합니다.",
     labels: {
       problem: "문제",
       users: "사용자 · 이해관계자",
@@ -401,7 +401,7 @@ export const resumeCopy = {
       projects: "SELECTED PROJECTS",
       education: "EDUCATION",
       skills: "TECHNICAL SKILLS",
-      awards: "AWARDS",
+      awards: "AWARDS & SELECTIONS",
     },
   },
   ko: {
@@ -413,7 +413,7 @@ export const resumeCopy = {
       projects: "주요 프로젝트",
       education: "학력",
       skills: "기술",
-      awards: "수상",
+      awards: "수상 및 선정",
     },
   },
 } as const;

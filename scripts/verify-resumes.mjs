@@ -16,7 +16,7 @@ const files = [
       "SELECTED PROJECTS",
       "EDUCATION",
       "TECHNICAL SKILLS",
-      "AWARDS",
+      "AWARDS & SELECTIONS",
       "jcmaker0627@gmail.com",
       "justincho.dev",
     ],
@@ -42,7 +42,7 @@ const files = [
       "주요 프로젝트",
       "학력",
       "기술",
-      "수상",
+      "수상 및 선정",
       "경기과학기술대학교",
     ],
     mustExclude: [
