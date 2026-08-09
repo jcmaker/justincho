@@ -225,6 +225,40 @@ export default async function ProjectPage({
             </section>
           ) : null}
 
+          {project.phases?.length ? (
+            <section>
+              <h2 className="mb-4 text-2xl font-bold">
+                {ui.labels.buildTimeline}
+              </h2>
+              <ol className="space-y-4">
+                {project.phases.map((phase, index) => (
+                  <li
+                    key={t(phase.title, locale)}
+                    className="relative rounded-xl border border-white/10 bg-white/[0.03] p-5 pl-14"
+                  >
+                    <span
+                      className="absolute top-5 left-5 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-xs font-medium text-gray-400"
+                      aria-hidden
+                    >
+                      {index + 1}
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="font-semibold">
+                        {t(phase.title, locale)}
+                      </h3>
+                      <span className="text-sm text-gray-500">
+                        {t(phase.when, locale)}
+                      </span>
+                    </div>
+                    <p className="mt-2 leading-relaxed text-gray-300">
+                      {t(phase.body, locale)}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+
           <section>
             <h2 className="mb-3 text-2xl font-bold">{ui.labels.solution}</h2>
             <p className="leading-relaxed text-gray-300">

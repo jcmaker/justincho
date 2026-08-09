@@ -17,6 +17,12 @@ export type ImpactMetric = {
   scope: ImpactScope;
 };
 
+export type BuildPhase = {
+  title: LocalizedString;
+  when: LocalizedString;
+  body: LocalizedString;
+};
+
 export type Decision = {
   title: LocalizedString;
   context: LocalizedString;
@@ -41,6 +47,7 @@ export type ProjectCaseStudy = {
   oneLine: LocalizedString;
   summary: LocalizedString;
   timeline?: LocalizedString;
+  phases?: BuildPhase[];
   team?: LocalizedString;
   role: LocalizedString;
   ownership: LocalizedString[];

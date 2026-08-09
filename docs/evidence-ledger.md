@@ -13,7 +13,8 @@ Policy: only **Confirmed/public** values may appear on the website or PDFs. Conf
 | Cumulative exam attempts | 441 | Team/product | Team member CV | Needs verification — **excluded** |
 | Registered users | 350+ | Team/product | Team member CV | Needs verification — **excluded** |
 | Grading reduction | ~10h → ~2h (~80%) | Product outcome | Existing public resume/site | Confirmed/public |
-| MVP timeline | ~3 months to production-ready MVP | Product / Justin ownership | Existing public resume/site | Confirmed/public |
+| Core E2E window | < 1 month to core E2E (author → sit → AI eval → results) for initial validation | Product / Justin ownership | Founder narrative (aligned site/resume 2026-08) | Confirmed/public |
+| Production hardening | ~3 months to live-exam deployable quality (not “shipped to live exams in 3 months”) | Product / Justin ownership | Founder narrative (aligned site/resume 2026-08) | Confirmed/public |
 | 3D printer users | ~400 students/semester | Product usage | Existing public resume/site + project README | Confirmed/public |
 | Quest-On live URL | https://quest-on.app | Product | GitHub homepage field | Confirmed/public |
 | Quest-On stack | Next.js, Supabase/PostgreSQL, Clerk, Prisma, OpenAI API | Product | quest-on-mvp ARCHITECTURE.md (2026-03-25) | Confirmed (code/docs) |

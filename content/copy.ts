@@ -20,26 +20,39 @@ export const experience: ExperienceItem[] = [
     },
     bullets: [
       {
-        en: "Owned end-to-end product engineering for an AI assessment SaaS, translating academic assessment workflows into a production-ready product within three months.",
-        ko: "대학 평가 운영 흐름을 제품 요구사항으로 구체화하고, AI 평가 SaaS의 설계·개발·배포를 E2E로 책임져 3개월 내 프로덕션 수준의 MVP를 출시했습니다.",
+        en: "Translated university assessment workflows into product requirements and implemented the core E2E flow of an AI assessment SaaS within one month to begin initial validation. Then hardened the product to a level ready for live university exams within about three months.",
+        ko: "대학 평가 운영 흐름을 제품 요구사항으로 구체화하고, 한 달 이내에 AI 평가 SaaS의 핵심 E2E 플로우를 구현해 초기 검증을 시작했습니다. 이후 약 3개월 내 실제 대학 시험에 배포 가능한 수준으로 제품을 고도화했습니다.",
       },
       {
         en: "Designed and implemented the full-stack system across exam authoring, submissions, role-based access, AI-assisted rubric evaluation, and result review using Next.js, PostgreSQL/Supabase, Clerk, and an OpenAI-powered evaluation layer.",
         ko: "시험 생성, 응시, 역할 기반 권한, AI 루브릭 평가, 결과 확인까지 전체 시스템을 Next.js, PostgreSQL/Supabase, Clerk 및 OpenAI 기반 평가 계층으로 구현했습니다.",
       },
       {
-        en: "Partnered with the business-development co-founder and academic users to convert deployment requirements into product functionality and operated the platform during live university exams.",
-        ko: "사업개발 공동창업자 및 교수자와 협업하여 현장 요구사항을 제품 기능으로 전환하고, 실제 대학 시험 환경에서 서비스를 운영했습니다.",
+        en: "Partnered with the business-development co-founder and instructors to convert field requirements into product features and operated the service in live university exam environments.",
+        ko: "사업개발 공동창업자 및 교수자와 협업해 현장 요구사항을 제품 기능으로 전환하고 실제 대학 시험 환경에서 서비스를 운영했습니다.",
       },
       {
-        en: "Reduced grading work from approximately 10 hours to 2 hours through automated rubric-based evaluation and structured feedback.",
-        ko: "자동 루브릭 평가와 구조화된 피드백을 통해 채점 업무를 약 10시간에서 2시간으로 줄였습니다.",
+        en: "Reduced grading work from approximately 10 hours to about 2 hours through automated rubric-based evaluation and structured feedback.",
+        ko: "자동 루브릭 평가와 구조화된 피드백을 통해 기존 약 10시간이 걸리던 채점 업무를 약 2시간으로 줄였습니다.",
       },
     ],
   },
 ];
 
 export const outcomes: Outcome[] = [
+  {
+    id: "core-e2e",
+    value: METRICS.coreE2eWindow,
+    label: {
+      en: "Core E2E flow shipped",
+      ko: "핵심 E2E 플로우 구현",
+    },
+    detail: {
+      en: "Quest-On · Initial validation · Individual ownership",
+      ko: "Quest-On · 초기 검증 · 개인 오너십",
+    },
+    scope: "individual",
+  },
   {
     id: "grading",
     value: METRICS.gradingReductionPercent,
@@ -54,17 +67,17 @@ export const outcomes: Outcome[] = [
     scope: "product",
   },
   {
-    id: "mvp",
-    value: `${METRICS.mvpMonths} months`,
+    id: "pilots",
+    value: METRICS.academicPilots,
     label: {
-      en: "Concept to production-ready MVP",
-      ko: "기획 → 프로덕션 MVP",
+      en: "Universities in pilot operation",
+      ko: "파일럿 운영 대학",
     },
     detail: {
-      en: "Quest-On · Individual ownership",
-      ko: "Quest-On · 개인 오너십",
+      en: "Quest-On · Team adoption",
+      ko: "Quest-On · 팀 도입",
     },
-    scope: "individual",
+    scope: "team",
   },
   {
     id: "printer",
@@ -78,19 +91,6 @@ export const outcomes: Outcome[] = [
       ko: "3D 프린터 운영 · 제품 사용",
     },
     scope: "product",
-  },
-  {
-    id: "pilots",
-    value: METRICS.academicPilots,
-    label: {
-      en: "Academic pilot clients",
-      ko: "대학 파일럿 고객",
-    },
-    detail: {
-      en: "Quest-On · Team adoption",
-      ko: "Quest-On · 팀 도입",
-    },
-    scope: "team",
   },
 ];
 
@@ -290,6 +290,7 @@ export const ui = {
       technologies: "Technologies",
       overview: "Overview",
       discovery: "Discovery",
+      buildTimeline: "Build timeline",
       evidence: "Evidence links",
     },
     status: {
@@ -363,6 +364,7 @@ export const ui = {
       technologies: "기술",
       overview: "개요",
       discovery: "디스커버리",
+      buildTimeline: "빌드 타임라인",
       evidence: "근거 링크",
     },
     status: {
@@ -394,7 +396,7 @@ export const ui = {
 export const resumeCopy = {
   en: {
     summary:
-      "AI Product Engineer and startup co-founder who turns operational problems into deployed full-stack AI products. Built Quest-On end-to-end and operated it in live university exams, reducing grading work by approximately 80%. Also shipped a campus operations system used by around 400 students per semester. Experienced in TypeScript/Next.js, Python, PostgreSQL/Supabase, and LLM application architecture.",
+      "AI Product Engineer and startup co-founder who turns operational problems into deployable AI products. Built Quest-On end-to-end and operated it in live university exam environments, reducing grading work by approximately 80% through automated rubric evaluation. Also shipped a campus operations system used by around 400 students per semester. Works primarily with TypeScript/Next.js, Python, PostgreSQL/Supabase, and LLM application systems.",
     headings: {
       summary: "SUMMARY",
       experience: "EXPERIENCE",
@@ -406,7 +408,7 @@ export const resumeCopy = {
   },
   ko: {
     summary:
-      "현장의 운영 문제를 실제 배포 가능한 AI 제품으로 구현하는 AI 프로덕트 엔지니어이자 공동창업자입니다. Quest-On을 E2E로 설계·개발하여 대학 실제 시험에 운영했고, 자동 루브릭 평가로 채점 업무를 약 80% 줄였습니다. 학기당 약 400명이 사용하는 캠퍼스 운영 시스템도 개발했으며, TypeScript/Next.js, Python, PostgreSQL/Supabase 및 LLM 응용 시스템을 주로 다룹니다.",
+      "현장의 운영 문제를 실제 배포 가능한 AI 제품으로 구현하는 AI 프로덕트 엔지니어이자 공동창업자입니다. Quest-On을 E2E로 설계·개발해 대학 실제 시험 환경에서 운영했으며, 자동 루브릭 평가를 통해 채점 업무를 약 80% 줄였습니다. 학기당 약 400명이 사용하는 캠퍼스 운영 시스템도 개발했으며, TypeScript/Next.js, Python, PostgreSQL/Supabase 및 LLM 응용 시스템을 주로 다룹니다.",
     headings: {
       summary: "소개",
       experience: "경력",

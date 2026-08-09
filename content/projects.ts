@@ -20,9 +20,67 @@ export const projects: ProjectCaseStudy[] = [
       ko: "시험 생성·응시·루브릭 기반 AI 평가·결과 확인까지, 교수자와 학생이 실제 시험 환경에서 사용하는 AI 평가 제품입니다.",
     },
     timeline: {
-      en: "Aug 2025 – Present · MVP in ~3 months",
-      ko: "2025.08 – 현재 · 약 3개월 내 MVP",
+      en: "Aug 2025 – Present · Core E2E < 1 mo · hardened ~3 mo",
+      ko: "2025.08 – 현재 · 한 달 이내 핵심 E2E · 약 3개월 고도화",
     },
+    phases: [
+      {
+        title: {
+          en: "Core Build",
+          ko: "Core Build",
+        },
+        when: {
+          en: "Within one month",
+          ko: "한 달 이내",
+        },
+        body: {
+          en: "Shipped the core E2E flow—exam authoring → sit-down exams → AI evaluation → result review—and began initial validation.",
+          ko: "시험 생성 → 응시 → AI 평가 → 결과 확인까지 핵심 E2E 플로우를 구현하고 초기 검증을 시작했습니다.",
+        },
+      },
+      {
+        title: {
+          en: "Production Hardening",
+          ko: "Production Hardening",
+        },
+        when: {
+          en: "About three months",
+          ko: "약 3개월",
+        },
+        body: {
+          en: "Hardened role-based access, assessment structure, data flows, rubric-based evaluation, and operations features for live exam use.",
+          ko: "실제 시험 운영을 위해 역할 기반 권한, 평가 구조, 데이터 흐름, 루브릭 기반 평가와 운영 기능을 고도화했습니다.",
+        },
+      },
+      {
+        title: {
+          en: "Live Operation",
+          ko: "Live Operation",
+        },
+        when: {
+          en: "After hardening",
+          ko: "고도화 이후",
+        },
+        body: {
+          en: "Operated the finished product in live university exam environments and incorporated instructor and user feedback.",
+          ko: "완성된 제품을 실제 대학 시험 환경에서 운영하고 교수자·사용자 피드백을 반영했습니다.",
+        },
+      },
+      {
+        title: {
+          en: "Measured Outcome",
+          ko: "Measured Outcome",
+        },
+        when: {
+          en: "Live exams",
+          ko: "실제 시험 운영",
+        },
+        body: {
+          en: "Automated rubric evaluation cut grading work from about 10 hours to about 2 hours.",
+          ko: "자동 루브릭 평가를 통해 채점 업무를 약 10시간에서 2시간으로 줄였습니다.",
+        },
+      },
+    ],
     team: {
       en: "Student founding team — Justin owned product engineering; business-development co-founder owned outreach and commercial ops",
       ko: "학생 창업팀 — Justin이 제품 엔지니어링을 담당하고, 사업개발 공동창업자가 아웃리치·커머셜 운영을 담당",
@@ -207,26 +265,26 @@ export const projects: ProjectCaseStudy[] = [
     ],
     impact: [
       {
-        value: METRICS.gradingReductionPercent,
+        value: METRICS.coreE2eWindow,
         label: {
-          en: "Grading workload reduced (~10h → ~2h)",
-          ko: "채점 업무 감소 (약 10시간 → 2시간)",
-        },
-        scope: "product",
-      },
-      {
-        value: `${METRICS.mvpMonths} months`,
-        label: {
-          en: "Concept to production-ready MVP",
-          ko: "기획에서 프로덕션 수준 MVP까지",
+          en: "Core E2E flow shipped",
+          ko: "핵심 E2E 플로우 구현",
         },
         scope: "individual",
       },
       {
+        value: METRICS.gradingReductionPercent,
+        label: {
+          en: "Grading workload reduced",
+          ko: "채점 업무 감소",
+        },
+        scope: "product",
+      },
+      {
         value: METRICS.academicPilots,
         label: {
-          en: "Academic pilot clients (team)",
-          ko: "대학 파일럿 고객 (팀)",
+          en: "Universities in pilot operation",
+          ko: "파일럿 운영 대학",
         },
         scope: "team",
       },

@@ -30,7 +30,10 @@ export const METRICS = {
   gradingReductionPercent: "~80%",
   gradingFromHours: "~10",
   gradingToHours: "~2",
-  mvpMonths: "3",
+  /** Core E2E (author → sit → AI eval → results) shipped for initial validation */
+  coreE2eWindow: "< 1 mo",
+  /** Production hardening to live-exam deployable quality */
+  hardeningWindow: "~3 mo",
   printerStudentsPerSemester: "~400",
   academicPilots: "2",
   prdMakerStars: 6,

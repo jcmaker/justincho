@@ -59,6 +59,7 @@ test("experience uses Lead Product Engineer", () => {
 test("conservative metrics only", () => {
   assert.equal(METRICS.academicPilots, "2");
   assert.equal(METRICS.printerStudentsPerSemester, "~400");
+  assert.equal(METRICS.coreE2eWindow, "< 1 mo");
   const blob = JSON.stringify({ projects, experience, awards });
   assert.doesNotMatch(blob, /350\+/);
   assert.doesNotMatch(blob, /\b441\b/);
@@ -68,6 +69,18 @@ test("conservative metrics only", () => {
   assert.doesNotMatch(blob, /CTO & Lead Engineer/);
   assert.doesNotMatch(blob, /Vibe Coding/);
   assert.doesNotMatch(blob, /TODO|TBD|lorem ipsum/i);
+  assert.doesNotMatch(blob, /production-ready MVP/i);
+  assert.doesNotMatch(blob, /프로덕션 수준의 MVP/);
+});
+
+test("Quest-On narrative separates core E2E from hardening", () => {
+  const quest = getProject("quest-on");
+  assert.ok(quest?.phases?.length === 4);
+  const first = t(experience[0].bullets[0], "ko");
+  assert.match(first, /한 달 이내/);
+  assert.match(first, /약 3개월 내/);
+  assert.match(first, /배포 가능한 수준으로 제품을 고도화/);
+  assert.doesNotMatch(first, /프로덕션 수준의 MVP/);
 });
 
 test("GTEC Board has live link and no public github", () => {
