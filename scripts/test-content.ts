@@ -57,7 +57,7 @@ test("experience uses Lead Product Engineer", () => {
 });
 
 test("conservative metrics only", () => {
-  assert.equal(METRICS.academicPilots, "2");
+  assert.equal(METRICS.academicPilots, "3");
   assert.equal(METRICS.printerStudentsPerSemester, "~400");
   assert.equal(METRICS.coreE2eWindow, "< 1 mo");
   const blob = JSON.stringify({ projects, experience, awards });

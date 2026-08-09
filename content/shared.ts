@@ -35,7 +35,7 @@ export const METRICS = {
   /** Production hardening to live-exam deployable quality */
   hardeningWindow: "~3 mo",
   printerStudentsPerSemester: "~400",
-  academicPilots: "2",
+  academicPilots: "3",
   prdMakerStars: 6,
   prdMakerForks: 4,
 } as const;

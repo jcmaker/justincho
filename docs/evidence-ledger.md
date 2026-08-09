@@ -1,13 +1,12 @@
 # Evidence Ledger
 
-Last updated: 2026-08-06
+Last updated: 2026-08-09
 
 Policy: only **Confirmed/public** values may appear on the website or PDFs. Conflicting claims default to the more conservative public figure.
 
 | Claim | Value | Scope | Source | Status |
 |---|---|---|---|---|
-| Academic pilot clients | 2 | Team / product | Current public resume & site | Confirmed/public |
-| Universities adopted | 3 | Team | Team member CV (unverified here) | Needs verification — **excluded** |
+| Academic pilot / universities in pilot | 3 | Team / product | Owner confirmation (site/resume aligned 2026-08-09) | Confirmed/public |
 | Actual exams/assignments | 11 | Team | Team member CV | Needs verification — **excluded** |
 | Paid adoption | claimed | Team | Team member CV | Needs verification — **excluded** |
 | Cumulative exam attempts | 441 | Team/product | Team member CV | Needs verification — **excluded** |
