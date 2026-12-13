@@ -1,6 +1,6 @@
 # Justin Cho — Portfolio
 
-Personal portfolio and resume site for **Justin Cho / 조준형**, positioned as an **AI Product Engineer**.
+Personal portfolio and resume site for **Justin Cho / 조준형**, positioned as a **Full-stack Engineer · Applied AI**.
 
 Live: [justincho.dev](https://justincho.dev/)
 

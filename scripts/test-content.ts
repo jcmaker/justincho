@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import {
   awards,
+  EDUCATION,
   experience,
   getFeaturedProjects,
   getProject,
   METRICS,
+  PROFILE,
   projects,
   t,
 } from "../content";
@@ -25,12 +27,14 @@ test("project slugs are unique", () => {
   assert.equal(slugs.length, new Set(slugs).size);
 });
 
-test("featured projects <= 4", () => {
-  assert.ok(getFeaturedProjects().length <= 4);
-  assert.equal(getFeaturedProjects()[0]?.slug, "quest-on");
+test("featured projects <= 4 with Quest-On first and DashPi/AIGO featured", () => {
+  const featured = getFeaturedProjects();
+  assert.ok(featured.length <= 4);
+  assert.equal(featured[0]?.slug, "quest-on");
+  assert.ok(featured.some((p) => p.slug === "dashpi-aigo"));
 });
 
-test("featured projects have role, status, impact or lab exception", () => {
+test("featured projects have role, status, impact and <= 5 card technologies", () => {
   for (const project of getFeaturedProjects()) {
     assert.ok(t(project.role, "en").length > 0);
     assert.ok(project.status);
@@ -48,39 +52,84 @@ test("en/ko parity for project strings", () => {
   }
 });
 
-test("experience uses Lead Product Engineer", () => {
-  const titleEn = t(experience[0].title, "en");
-  const titleKo = t(experience[0].title, "ko");
-  assert.match(titleEn, /Lead Product Engineer/);
-  assert.match(titleKo, /리드 프로덕트 엔지니어/);
-  assert.doesNotMatch(titleEn, /CTO/);
+test("experience lists GlowUpRizz first and Quest-On second with Lead Product Engineer", () => {
+  assert.equal(experience.length, 2);
+  assert.equal(experience[0]?.id, "glowuprizz");
+  assert.equal(experience[1]?.id, "quest-on");
+
+  const glowEn = t(experience[0].title, "en");
+  const glowKo = t(experience[0].title, "ko");
+  assert.match(glowEn, /GlowUpRizz/);
+  assert.match(glowKo, /글로우업리즈/);
+
+  const questEn = t(experience[1].title, "en");
+  const questKo = t(experience[1].title, "ko");
+  assert.match(questEn, /Lead Product Engineer/);
+  assert.match(questKo, /리드 프로덕트 엔지니어/);
+  assert.doesNotMatch(questEn, /CTO/);
 });
 
-test("conservative metrics only", () => {
-  assert.equal(METRICS.academicPilots, "3");
+test("verified Dec 2026 metrics and strict exclusion guards", () => {
+  assert.equal(METRICS.universitiesCount, "4");
+  assert.equal(METRICS.cumulativeAttempts, "441");
+  assert.equal(METRICS.instructorReuseRate, "3/3 (100%)");
+  assert.equal(METRICS.dashpiPythonTests, 207);
   assert.equal(METRICS.printerStudentsPerSemester, "~400");
+  assert.equal(METRICS.prdMakerStars, 17);
+  assert.equal(METRICS.prdMakerForks, 8);
   assert.equal(METRICS.coreE2eWindow, "< 1 mo");
-  const blob = JSON.stringify({ projects, experience, awards });
+  assert.equal(EDUCATION.gpaEn, "GPA 3.95 / 4.5");
+  assert.equal(EDUCATION.gpaKo, "학점 3.95 / 4.5");
+
+  const blob = JSON.stringify({
+    PROFILE,
+    EDUCATION,
+    projects,
+    experience,
+    awards,
+  });
   assert.doesNotMatch(blob, /350\+/);
-  assert.doesNotMatch(blob, /\b441\b/);
-  assert.doesNotMatch(blob, /zero-downtime/i);
-  assert.doesNotMatch(blob, /LangChain/);
+  assert.doesNotMatch(blob, /zero-downtime|zero downtime|무중단/i);
+  assert.doesNotMatch(blob, /LangChain/i);
+  assert.doesNotMatch(blob, /securing pilots/i);
   assert.doesNotMatch(blob, /Software Engineer based in Seoul/);
   assert.doesNotMatch(blob, /CTO & Lead Engineer/);
   assert.doesNotMatch(blob, /Vibe Coding/);
   assert.doesNotMatch(blob, /TODO|TBD|lorem ipsum/i);
   assert.doesNotMatch(blob, /production-ready MVP/i);
   assert.doesNotMatch(blob, /프로덕션 수준의 MVP/);
+  assert.doesNotMatch(blob, /AI창업드론아이디어경진대회|국회의원상/);
+  assert.doesNotMatch(blob, /10-2026-0127370/);
+  assert.doesNotMatch(blob, /1999\.06/);
+  assert.doesNotMatch(blob, /KoreaIT Academy/);
 });
 
 test("Quest-On narrative separates core E2E from hardening", () => {
   const quest = getProject("quest-on");
   assert.ok(quest?.phases?.length === 4);
-  const first = t(experience[0].bullets[0], "ko");
-  assert.match(first, /한 달 이내/);
+  const questExp = experience.find((item) => item.id === "quest-on");
+  assert.ok(questExp);
+  const first = t(questExp.bullets[0], "ko");
+  assert.match(first, /1개월 내/);
   assert.match(first, /약 3개월 내/);
-  assert.match(first, /배포 가능한 수준으로 제품을 고도화/);
   assert.doesNotMatch(first, /프로덕션 수준의 MVP/);
+});
+
+test("DashPi / AIGO is shipped with both GitHub repos and 3x 1st-place attribution", () => {
+  const dashpi = getProject("dashpi-aigo");
+  assert.ok(dashpi);
+  assert.equal(dashpi.status, "production");
+  assert.equal(dashpi.links.github, "https://github.com/jcmaker/aigo");
+  assert.equal(
+    dashpi.links.githubSecondary,
+    "https://github.com/jcmaker/DashPi",
+  );
+  const localCreatorAward = awards.find((a) =>
+    a.name.ko.includes("로컬크리에이터"),
+  );
+  assert.ok(localCreatorAward);
+  assert.match(localCreatorAward.name.ko, /DashPi\/AIGO/);
+  assert.match(localCreatorAward.name.en, /DashPi\/AIGO/);
 });
 
 test("GTEC Board has live link and no public github", () => {
@@ -95,7 +144,11 @@ test("Quest-On has live link", () => {
 
 test("external URLs look valid", () => {
   for (const project of projects) {
-    for (const url of [project.links.live, project.links.github]) {
+    for (const url of [
+      project.links.live,
+      project.links.github,
+      project.links.githubSecondary,
+    ]) {
       if (!url) continue;
       assert.ok(/^https?:\/\//.test(url));
     }

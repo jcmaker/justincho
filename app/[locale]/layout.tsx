@@ -32,11 +32,11 @@ export async function generateMetadata({
   const isKo = locale === "ko";
 
   const title = isKo
-    ? "조준형 — AI 프로덕트 엔지니어"
-    : "Justin Cho — AI Product Engineer";
+    ? `${PROFILE.nameKo} — ${PROFILE.titleKo}`
+    : `${PROFILE.nameEn} — ${PROFILE.titleEn}`;
   const description = isKo
-    ? "현장의 운영 문제를 풀스택 AI 제품으로 설계하고 실제 사용 환경에 배포하는 AI 프로덕트 엔지니어 조준형의 포트폴리오입니다."
-    : "AI Product Engineer building and deploying full-stack AI products across assessment, operations, and developer workflows.";
+    ? "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결하는 풀스택 개발자 조준형의 포트폴리오입니다."
+    : "Full-stack Engineer specializing in Applied AI and end-to-end product execution across commercial LMS, AI assessment, computer vision, and operations.";
 
   return {
     title,

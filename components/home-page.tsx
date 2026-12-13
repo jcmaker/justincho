@@ -174,26 +174,28 @@ export default async function HomePage({
             <h2 className="mb-8 text-xs tracking-[0.2em] text-gray-500 uppercase">
               —— {ui.sections.experience}
             </h2>
-            {experience.map((job) => (
-              <div key={job.id}>
-                <div className="text-lg font-medium">
-                  {t(job.title, locale)}
+            <div className="space-y-10">
+              {experience.map((job) => (
+                <div key={job.id}>
+                  <div className="text-lg font-medium">
+                    {t(job.title, locale)}
+                  </div>
+                  <div className="mb-3 text-sm text-gray-400">
+                    {t(job.when, locale)}
+                  </div>
+                  <ul className="mt-2 space-y-2 text-sm text-gray-300 md:text-base">
+                    {job.bullets.map((bullet) => (
+                      <li key={t(bullet, locale)} className="flex gap-2">
+                        <span className="flex-shrink-0 select-none text-gray-600">
+                          —
+                        </span>
+                        <span>{t(bullet, locale)}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="mb-3 text-sm text-gray-400">
-                  {t(job.when, locale)}
-                </div>
-                <ul className="mt-2 space-y-2 text-sm text-gray-300 md:text-base">
-                  {job.bullets.map((bullet) => (
-                    <li key={t(bullet, locale)} className="flex gap-2">
-                      <span className="flex-shrink-0 select-none text-gray-600">
-                        —
-                      </span>
-                      <span>{t(bullet, locale)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
           </section>
 
           <section id="how" className="mb-16 scroll-mt-16">
@@ -232,21 +234,23 @@ export default async function HomePage({
             </div>
           </section>
 
-          <section id="lab" className="mb-16 scroll-mt-16">
-            <h2 className="mb-8 text-xs tracking-[0.2em] text-gray-500 uppercase">
-              —— {ui.sections.lab}
-            </h2>
-            <div className="grid gap-4">
-              {lab.map((project) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  locale={locale}
-                  compact
-                />
-              ))}
-            </div>
-          </section>
+          {lab.length > 0 ? (
+            <section id="lab" className="mb-16 scroll-mt-16">
+              <h2 className="mb-8 text-xs tracking-[0.2em] text-gray-500 uppercase">
+                —— {ui.sections.lab}
+              </h2>
+              <div className="grid gap-4">
+                {lab.map((project) => (
+                  <ProjectCard
+                    key={project.slug}
+                    project={project}
+                    locale={locale}
+                    compact
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <section id="education" className="mb-16 scroll-mt-16">
             <h2 className="mb-8 text-xs tracking-[0.2em] text-gray-500 uppercase">
@@ -261,7 +265,9 @@ export default async function HomePage({
                 : EDUCATION.departmentEn}
             </div>
             <div className="mt-1 text-sm text-gray-500">
-              {locale === "ko" ? EDUCATION.periodKo : EDUCATION.periodEn}
+              {locale === "ko"
+                ? `${EDUCATION.periodKo} · ${EDUCATION.gpaKo}`
+                : `${EDUCATION.periodEn} · ${EDUCATION.gpaEn}`}
             </div>
             <p className="mt-3 max-w-2xl text-sm text-gray-400">
               {locale === "ko" ? EDUCATION.noteKo : EDUCATION.noteEn}

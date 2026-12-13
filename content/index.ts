@@ -75,20 +75,20 @@ export function getProject(slug: string): ProjectCaseStudy | undefined {
 
 export function getResumeProjects(lang: Language) {
   // Quest-On is covered in Experience — keep Selected Projects non-duplicative.
-  const order = ["printer", "gtec-board", "prd-maker", "clear-box"];
+  const order = ["dashpi-aigo", "printer", "prd-maker", "gtec-board"];
   return order
     .map((slug) => getProject(slug))
     .filter((p): p is ProjectCaseStudy => Boolean(p))
     .map((p) => ({
+      slug: p.slug,
       name: t(p.name, lang),
-      oneLine: t(p.oneLine, lang),
-      role: t(p.role, lang),
-      impact: p.impact[0]
-        ? `${p.impact[0].value} — ${t(p.impact[0].label, lang)}`
-        : undefined,
-      tech: p.cardTechnologies.join(", "),
-      live: p.links.live,
-      github: p.links.github,
+      period: p.resumePeriod ? t(p.resumePeriod, lang) : undefined,
+      role: p.resumeRole ? t(p.resumeRole, lang) : t(p.role, lang),
+      summary: p.resumeSummary ? t(p.resumeSummary, lang) : t(p.oneLine, lang),
+      tech: (p.resumeTech ?? p.cardTechnologies).join(", "),
+      links: [p.links.live, p.links.github, p.links.githubSecondary].filter(
+        (u): u is string => Boolean(u),
+      ),
       status: p.status,
     }));
 }

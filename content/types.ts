@@ -47,6 +47,10 @@ export type ProjectCaseStudy = {
   oneLine: LocalizedString;
   summary: LocalizedString;
   timeline?: LocalizedString;
+  resumePeriod?: LocalizedString;
+  resumeRole?: LocalizedString;
+  resumeSummary?: LocalizedString;
+  resumeTech?: string[];
   phases?: BuildPhase[];
   team?: LocalizedString;
   role: LocalizedString;
@@ -72,6 +76,7 @@ export type ProjectCaseStudy = {
   links: {
     live?: string;
     github?: string;
+    githubSecondary?: string;
   };
 };
 
