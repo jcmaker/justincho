@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   awards,
+  compactAwards,
   EDUCATION,
   experience,
   getFeaturedProjects,
@@ -8,6 +9,7 @@ import {
   METRICS,
   PROFILE,
   projects,
+  skillGroups,
   t,
 } from "../content";
 
@@ -52,23 +54,40 @@ test("en/ko parity for project strings", () => {
   }
 });
 
-test("experience lists GlowUpRizz first and Quest-On second with Lead Product Engineer", () => {
+test("experience lists GlowUpRizz Software Engineer first and Quest-On Lead Product Engineer second", () => {
   assert.equal(experience.length, 2);
   assert.equal(experience[0]?.id, "glowuprizz");
   assert.equal(experience[1]?.id, "quest-on");
 
   const glowEn = t(experience[0].title, "en");
   const glowKo = t(experience[0].title, "ko");
-  assert.equal(glowEn, "GlowUpRizz — Developer");
-  assert.equal(glowKo, "글로우업리즈 (GlowUpRizz) — 개발자");
+  assert.equal(glowEn, "GlowUpRizz — Software Engineer");
+  assert.equal(glowKo, "글로우업리즈 (GlowUpRizz) — 소프트웨어 개발자");
   assert.match(t(experience[0].bullets[0], "en"), /Mua Class/);
   assert.match(t(experience[0].bullets[0], "ko"), /무아클래스/);
+  assert.match(t(experience[0].compactBullets[0], "en"), /Mua Class/);
+  assert.match(t(experience[0].compactBullets[0], "ko"), /무아클래스/);
 
   const questEn = t(experience[1].title, "en");
   const questKo = t(experience[1].title, "ko");
   assert.match(questEn, /Lead Product Engineer/);
   assert.match(questKo, /리드 프로덕트 엔지니어/);
   assert.doesNotMatch(questEn, /CTO/);
+});
+
+test("skills use 3 compact rows with FastAPI/MCP/Pytest/Orca and exclude Convex & Vercel AI SDK", () => {
+  assert.equal(skillGroups.length, 3);
+  assert.deepEqual(
+    skillGroups.map((g) => g.label.en),
+    ["Core & Frontend", "Backend & AI", "Infra & AI Dev"],
+  );
+  const skillsBlob = JSON.stringify(skillGroups);
+  assert.match(skillsBlob, /FastAPI/);
+  assert.match(skillsBlob, /\bMCP\b/);
+  assert.match(skillsBlob, /Pytest/);
+  assert.match(skillsBlob, /Orca \(Multi-Agent\)/);
+  assert.doesNotMatch(skillsBlob, /Convex/i);
+  assert.doesNotMatch(skillsBlob, /Vercel AI SDK/i);
 });
 
 test("verified Dec 2026 metrics and strict exclusion guards", () => {
@@ -82,6 +101,7 @@ test("verified Dec 2026 metrics and strict exclusion guards", () => {
   assert.equal(METRICS.coreE2eWindow, "< 1 mo");
   assert.equal(EDUCATION.gpaEn, "GPA 3.95 / 4.5");
   assert.equal(EDUCATION.gpaKo, "학점 3.95 / 4.5");
+  assert.equal(compactAwards.length, 4);
 
   const blob = JSON.stringify({
     PROFILE,
@@ -89,6 +109,8 @@ test("verified Dec 2026 metrics and strict exclusion guards", () => {
     projects,
     experience,
     awards,
+    compactAwards,
+    skillGroups,
   });
   assert.doesNotMatch(blob, /350\+/);
   assert.doesNotMatch(blob, /zero-downtime|zero downtime|무중단/i);
@@ -113,15 +135,18 @@ test("Quest-On narrative separates core E2E from hardening", () => {
   const questExp = experience.find((item) => item.id === "quest-on");
   assert.ok(questExp);
   const first = t(questExp.bullets[0], "ko");
-  assert.match(first, /1개월 내/);
-  assert.match(first, /약 3개월 내/);
+  assert.match(first, /1개월/);
+  assert.match(first, /3개월/);
   assert.doesNotMatch(first, /프로덕션 수준의 MVP/);
 });
 
-test("DashPi / AIGO is shipped with both GitHub repos and 3x 1st-place attribution", () => {
+test("DashPi / AIGO is shipped with FastAPI, both GitHub repos, and 3x 1st-place attribution", () => {
   const dashpi = getProject("dashpi-aigo");
   assert.ok(dashpi);
   assert.equal(dashpi.status, "production");
+  assert.ok(dashpi.technologies.includes("FastAPI"));
+  assert.ok(dashpi.resumeTech?.includes("FastAPI"));
+  assert.ok(dashpi.compactTech?.includes("FastAPI"));
   assert.equal(dashpi.links.github, "https://github.com/jcmaker/aigo");
   assert.equal(
     dashpi.links.githubSecondary,
@@ -135,10 +160,12 @@ test("DashPi / AIGO is shipped with both GitHub repos and 3x 1st-place attributi
   assert.match(localCreatorAward.name.en, /DashPi\/AIGO/);
 });
 
-test("GTEC Board has live link and no public github", () => {
+test("GTEC Board has live link, no public github, and no Convex/Vercel AI SDK in resume tech", () => {
   const board = getProject("gtec-board");
   assert.ok(board?.links.live);
   assert.equal(board?.links.github, undefined);
+  assert.ok(!board?.resumeTech?.includes("Convex"));
+  assert.ok(!board?.resumeTech?.includes("Vercel AI SDK"));
 });
 
 test("Quest-On has live link", () => {

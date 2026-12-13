@@ -24,6 +24,7 @@ export const PROFILE = {
 export const RESUME_FILES = {
   en: "/justin-cho-resume.pdf",
   ko: "/justin-cho-resume-ko.pdf",
+  koDetailed: "/justin-cho-resume-ko-2p.pdf",
 } as const;
 
 export const METRICS = {

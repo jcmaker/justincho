@@ -1,306 +1,192 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>조준형 — 풀스택 개발자 · Applied AI</title>
-    <style>
-      :root {
-        --ink: #14161a;
-        --body: #272b33;
-        --muted: #555b66;
-        --line: #d9dde3;
-        --accent: #14161a;
-      }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
-      body {
-        font-family: "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, "Helvetica Neue", Arial, sans-serif;
-        color: var(--body);
-        font-size: 9.4px;
-        line-height: 1.43;
-        word-break: keep-all;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .page {
-        width: 210mm;
-        min-height: 297mm;
-        margin: 0 auto;
-        padding: 12mm 14mm;
-      }
-      header {
-        border-bottom: 2px solid var(--accent);
-        padding-bottom: 7px;
-        margin-bottom: 9px;
-      }
-      .header-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 12px;
-      }
-      h1 {
-        font-size: 22px;
-        color: var(--ink);
-        margin: 0;
-        letter-spacing: -0.3px;
-        line-height: 1.15;
-      }
-      .role {
-        font-size: 11px;
-        color: var(--ink);
-        font-weight: 700;
-        margin: 0;
-      }
-      .sub {
-        font-size: 9.3px;
-        color: var(--muted);
-        margin: 2.5px 0 5px;
-      }
-      .contact {
-        font-size: 9.1px;
-        color: var(--muted);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2px 8px;
-      }
-      .contact a { color: var(--muted); text-decoration: none; }
-      .sep { color: #9aa2ae; }
-      h2 {
-        font-size: 10px;
-        
-        color: var(--accent);
-        border-bottom: 1px solid var(--line);
-        padding-bottom: 2.5px;
-        margin: 9.5px 0 5.5px;
-        font-weight: 800;
-      }
-      .summary {
-        color: var(--body);
-        margin: 0;
-      }
-      .job {
-        margin-bottom: 7.5px;
-      }
-      .job:last-child {
-        margin-bottom: 0;
-      }
-      .job-head, .proj-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-      }
-      .job-title {
-        font-weight: 700;
-        font-size: 10.2px;
-        color: var(--ink);
-      }
-      .job-meta {
-        color: var(--muted);
-        font-size: 9px;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      ul {
-        margin: 3px 0 0;
-        padding-left: 14px;
-      }
-      li {
-        margin-bottom: 2.5px;
-      }
-      li:last-child {
-        margin-bottom: 0;
-      }
-      .proj {
-        margin-bottom: 6px;
-      }
-      .proj:last-child {
-        margin-bottom: 0;
-      }
-      .proj-name {
-        font-weight: 700;
-        font-size: 9.8px;
-        color: var(--ink);
-      }
-      .proj-role {
-        color: var(--muted);
-        font-size: 9px;
-      }
-      .proj-desc {
-        margin-top: 1.5px;
-        color: var(--body);
-      }
-      .proj-meta {
-        margin-top: 1.5px;
-        color: var(--muted);
-        font-size: 8.7px;
-      }
-      .proj-links a {
-        color: var(--muted);
-        text-decoration: none;
-      }
-      .edu-note {
-        color: var(--muted);
-        margin: 2px 0 0;
-        font-size: 9px;
-      }
-      .two {
-        display: grid;
-        grid-template-columns: 0.82fr 1.18fr;
-        gap: 0 18px;
-      }
-      .skills-grid {
-        display: grid;
-        grid-template-columns: 78px 1fr;
-        gap: 3px 8px;
-      }
-      .skills-grid .k {
-        font-weight: 700;
-        color: var(--ink);
-        font-size: 8.9px;
-      }
-      .skills-grid .v {
-        color: var(--muted);
-        font-size: 8.9px;
-      }
-      .awards {
-        list-style: none;
-        padding-left: 0;
-        margin: 0;
-      }
-      .awards li {
-        display: flex;
-        gap: 6px;
-        margin-bottom: 2.8px;
-        font-size: 8.9px;
-      }
-      .awards .yr {
-        flex-shrink: 0;
-        width: 28px;
-        font-weight: 700;
-        color: var(--ink);
-      }
-      .awards .aw-text {
-        color: var(--body);
-      }
-      @page { size: A4; margin: 0; }
-    </style>
-  </head>
-  <body>
-    <div class="page">
-      <header>
-        <div class="header-top">
-          <h1>조준형</h1>
-          <p class="role">풀스택 개발자 · Applied AI</p>
-        </div>
-        <p class="sub">프로덕트 엔지니어링 · TypeScript/Next.js · Python · LLM 응용</p>
-        <div class="contact">
-          <span>대한민국 서울</span><span class="sep">|</span>
-          <a href="mailto:jcmaker0627@gmail.com">jcmaker0627@gmail.com</a><span class="sep">|</span>
-          <a href="https://github.com/jcmaker">github.com/jcmaker</a><span class="sep">|</span>
-          <a href="https://www.linkedin.com/in/justin-cho-39850a1b0/">linkedin.com/in/justin-cho</a><span class="sep">|</span>
-          <a href="https://justincho.dev">justincho.dev</a>
-        </div>
-      </header>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>조준형 — 풀스택 개발자 · Applied AI</title>
+<style>
 
-      <section>
-        <h2>소개</h2>
-        <p class="summary">현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결하는 풀스택 개발자입니다. 상용 LMS(무아클래스) 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO), 학기당 약 400명이 사용하는 캠퍼스 운영 시스템까지 문제 정의–설계·구현–AI 통합–실서비스 운영을 끝까지 책임져 왔습니다. TypeScript/Next.js, Python, PostgreSQL/Supabase, LLM 응용 시스템을 주력으로 다룹니다.</p>
-      </section>
+  :root {
+    --ink: #14161a;
+    --muted: #525866;
+    --subtle: #6b7280;
+    --line: #d9dde3;
+    --accent: #111827;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  .page {
+    width: 210mm;
+    margin: 0 auto;
+    padding: 15mm 16mm;
+  }
+  header {
+    border-bottom: 1.8px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.4px; font-weight: 800; }
+  .role { font-size: 11.5px; font-weight: 700; color: var(--accent); margin: 0; }
+  .sub { font-size: 9.6px; color: var(--muted); margin: 3px 0 6px; }
+  .contact { font-size: 9.2px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .contact span.sep { color: var(--line); }
+  h2 {
+    font-size: 10.2px;
+    font-weight: 800;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3px;
+    margin: 13px 0 7px;
+    letter-spacing: 0.02em;
+  }
+  .summary { color: #2b303a; margin: 0; line-height: 1.55; }
+  .item { margin-bottom: 9px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .item-title { font-weight: 700; color: var(--ink); }
+  .item-role { font-weight: 500; color: var(--muted); font-size: 9.4px; }
+  .item-meta { color: var(--muted); font-size: 9.2px; white-space: nowrap; }
+  ul { margin: 4px 0 0; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+  .tech { color: var(--subtle); font-size: 8.9px; margin-top: 3px; }
+  .skills-grid { display: grid; grid-template-columns: 108px 1fr; gap: 4px 12px; }
+  .skills-grid .k { font-weight: 700; color: var(--ink); }
+  .skills-grid .v { color: var(--muted); }
+  .awards { list-style: none; padding-left: 0; margin: 0; }
+  .awards li { display: flex; gap: 10px; margin-bottom: 3.5px; }
+  .awards .yr { font-weight: 700; min-width: 34px; color: var(--accent); }
+  .note-link { color: var(--subtle); font-size: 9px; margin-top: 4px; }
+  @page { size: A4; margin: 0; }
 
-      <section>
-        <h2>경력</h2>
-        
-      <div class="job">
-        <div class="job-head">
-          <span class="job-title">글로우업리즈 (GlowUpRizz) — 개발자</span>
-          <span class="job-meta">서울 · 2026.09 – 현재</span>
-        </div>
-        <ul>
-          <li>상용 LMS(무아클래스) 핵심 결제·운영 기능 개발 및 프로덕션 배포: 정기결제 수강생별 결제일 변경 기능 배포 전 결제 누락 결함을 사전 차단해 앱 로그 ERROR 0건으로 안정 배포</li><li>환불 정책을 자동 환불 견적 로직으로 구현(대상 평생 359명 · 3개월 219명 산출)하고, 종료 강의 수강생 이관 스크립트 운영 실행(ACTIVE 601건 처리) 및 강의 자료 245건 무오류 등록</li><li>관리자 백오피스 생산성 개선: Cmd+K 빠른 검색 구현(초기 번들 +0.7KB gzip, 메뉴 검색 서버 요청 0건), 테이블 UX 개선 PR 4건(행 높이 228px → 106px), 선언문 퀘스트 자동 승인·차등 리워드 배포(41건 중 40건 자동 승인)</li><li>사내 숏폼 자동화 도구(rizz-shorts)를 단독 설계·개발해 회사 인프라로 이관하고, Railway IP 기반 YouTube 차단 문제를 고정 프록시 구조로 해결</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-head">
-          <span class="job-title">Quest-On — 공동창업자 · 리드 프로덕트 엔지니어</span>
-          <span class="job-meta">서울 · 2025.08 – 현재</span>
-        </div>
-        <ul>
-          <li>대학 서술형·과제 평가 흐름을 제품 요구사항으로 구조화하고 시험 생성 → 응시 → 역할 기반 권한 → AI 루브릭 가채점 → 교수자 확정까지 핵심 E2E 시스템을 Next.js, TypeScript, PostgreSQL/Supabase, Clerk, OpenAI API로 설계·개발 (1개월 내 초기 검증용 E2E 구현 → 약 3개월 내 실전 대학 시험 수준 고도화)</li><li>4개 대학(홍익대·동국대·한양대 실제 시험, 고려대 과제 포함) 실전 수업·MBA 환경에서 운영해 누적 441회 응시 지원 및 교수자 재사용률 3/3(100%) 기록 (한양대 53명·13문항 중간고사 당일 장애 해결 및 피드백 1일 내 반영)</li><li>LLM 오채점·프롬프트 왜곡 리스크를 통제하는 교수자 루브릭 기반 가채점 + 근거 요약 + 최종 승인 플로우를 설계해 채점 업무를 약 10시간에서 약 2시간으로 단축(약 80% 절감, 홍익대 교수자 후기 기준)</li>
-        </ul>
-      </div>
-      </section>
 
-      <section>
-        <h2>주요 프로젝트</h2>
-        
-      <div class="proj">
-        <div class="proj-head">
-          <div><span class="proj-name">DashPi / AIGO</span> <span class="proj-role">· AI 분석·백엔드·웹/앱 1인 개발 리드 · 5인 팀</span></div>
-          <span class="job-meta">2026.06 – 2026.11</span>
-        </div>
-        <div class="proj-desc">Raspberry Pi 5 사고 전후 영상 보존 단말기와 연계해 YOLO 객체 탐지·ByteTrack 추적·장면 재관찰 기반 AI 사고 리포트(예상 과실 범위, 12대 중과실 근거, 초 단위 타임라인)를 제공하는 풀스택·모바일 플랫폼 구축. 단말기 없이 블랙박스 영상 업로드만으로 분석하는 웹·앱(AIGO) 구현, Python 자동화 테스트 207개 통과, 팀 가드레일(비밀값 검사·PR 템플릿·ADR 15건) 및 Railway 자동 배포 구축. (산업통상부 장관상 · 경기도경제과학진흥원장상 · 총장상 3관왕)</div>
-        <div class="proj-meta"><span>Tech: Python, TypeScript, Next.js, React Native (Expo), YOLO, ByteTrack, LLM, Raspberry Pi, Railway</span><span class="sep"> | </span><span class="proj-links"><a href="https://github.com/jcmaker/aigo">github.com/jcmaker/aigo</a><span class="sep"> · </span><a href="https://github.com/jcmaker/DashPi">github.com/jcmaker/DashPi</a></span></div>
-      </div>
-      <div class="proj">
-        <div class="proj-head">
-          <div><span class="proj-name">3D 프린터 관리 시스템</span> <span class="proj-role">· 풀스택 단독 개발·운영</span></div>
-          <span class="job-meta">2023.07 – 2025.06</span>
-        </div>
-        <div class="proj-desc">학기당 약 400명이 사용하는 학과 3D 프린터 운영 시스템을 약 2년간 단독 유지보수·운영하고, 학교 계정 연동으로 학생 입력 항목을 8개에서 1개로 축소.</div>
-        <div class="proj-meta"><span>Tech: Next.js, React, Tailwind CSS</span><span class="sep"> | </span><span class="proj-links"><a href="https://design3dprinter.vercel.app/">design3dprinter.vercel.app</a><span class="sep"> · </span><a href="https://github.com/jcmaker/design3dprinter">github.com/jcmaker/design3dprinter</a></span></div>
-      </div>
-      <div class="proj">
-        <div class="proj-head">
-          <div><span class="proj-name">PRD Maker</span> <span class="proj-role">· 제작·메인테이너</span></div>
-          <span class="job-meta">2026.07 – 현재</span>
-        </div>
-        <div class="proj-desc">AI 코딩 에이전트(Claude Code·Codex)용 오픈소스 PRD 생성 워크플로우 도구 · GitHub 17 Stars · 8 Forks (2026-12 기준).</div>
-        <div class="proj-meta"><span>Tech: Python, Markdown, Claude Code, Codex</span><span class="sep"> | </span><span class="proj-links"><a href="https://github.com/jcmaker/prd-maker">github.com/jcmaker/prd-maker</a></span></div>
-      </div>
-      <div class="proj">
-        <div class="proj-head">
-          <div><span class="proj-name">GTEC Board</span> <span class="proj-role">· 풀스택·AI 통합 단독 구축</span></div>
-          <span class="job-meta">2026.05 – 현재</span>
-        </div>
-        <div class="proj-desc">키보드 중심 실시간 멀티테넌트 이슈 트래커 및 조직 범위 AI 에이전트 단독 구축.</div>
-        <div class="proj-meta"><span>Tech: Next.js, Convex, Clerk, Vercel AI SDK</span><span class="sep"> | </span><span class="proj-links"><a href="https://gtec-board.org/">gtec-board.org</a></span></div>
-      </div>
-      </section>
-
-      <section>
-        <h2>학력</h2>
-        <div class="job-head">
-          <span class="job-title">경기과학기술대학교 — 디자인공학과</span>
-          <span class="job-meta">2023.02 – 2027.02 (졸업 예정) · 학점 3.95 / 4.5</span>
-        </div>
-        <p class="edu-note">제품 디자인, 디지털 제작, 임베디드 시스템, 소프트웨어 프로토타이핑 융합 전공</p>
-      </section>
-
-      <div class="two">
-        <section>
-          <h2>기술</h2>
-          <div class="skills-grid">
-      <div class="k">핵심 언어</div>
-      <div class="v">TypeScript, JavaScript, Python, SQL</div>
-      <div class="k">프론트엔드 · 모바일</div>
-      <div class="v">Next.js, React, React Native (Expo), Tailwind CSS</div>
-      <div class="k">백엔드 · 데이터</div>
-      <div class="v">Node.js, FastAPI, PostgreSQL, Supabase, Convex, Prisma</div>
-      <div class="k">Applied AI</div>
-      <div class="v">OpenAI API, Vercel AI SDK, LLM Workflows &amp; Rubric Evaluation, YOLO, ByteTrack</div>
-      <div class="k">인프라 · 도구</div>
-      <div class="v">Railway, Vercel, Docker, Git, GitHub Actions</div>
-      <div class="k">AI 코딩 도구</div>
-      <div class="v">Claude Code, Codex, Cursor</div></div>
-        </section>
-        <section>
-          <h2>수상 및 선정</h2>
-          <ul class="awards"><li><span class="yr">2026</span><span class="aw-text">GTEC Design &amp; Engineering Fair — 산업통상부 장관상 (금상 · 1위) · DashPi/AIGO</span></li><li><span class="yr">2026</span><span class="aw-text">경기도 지산학 미래성장페어 창업아이디어경진대회 (GAIA) — 경기도경제과학진흥원장상 (대상 · 1위) · DashPi/AIGO</span></li><li><span class="yr">2026</span><span class="aw-text">AI기반 경기도형 로컬크리에이터 실전창업 경진대회 — 경기과학기술대학교 총장상 (대상 · 1위) · DashPi/AIGO</span></li><li><span class="yr">2026</span><span class="aw-text">경기과학기술대학교 G-창업리그 — 최우수상 (2위) · Quest-On</span></li><li><span class="yr">2026</span><span class="aw-text">AX 인재전쟁 상위 10% AI 인재 선정 · KTVF Startup Level Up Project Top 12 Finalist · Primer 예비 멘토링 팀 배정</span></li><li><span class="yr">2025</span><span class="aw-text">SNAAC (서울대 액셀러레이터) · Startup Express (고려대) 최종 라운드 진출</span></li></ul>
-        </section>
-      </div>
+body { font-size: 10px; line-height: 1.48; }
+.item-title { font-size: 10.6px; }
+</style>
+</head>
+<body>
+<div class="page">
+  
+  <header>
+    <div class="head-top">
+      <h1>조준형</h1>
+      <p class="role">풀스택 개발자 · Applied AI</p>
     </div>
-  </body>
+    <p class="sub">프로덕트 엔지니어링 · TypeScript/Next.js · Python · LLM 응용</p>
+    <div class="contact">
+      <span>대한민국 서울</span><span class="sep">|</span>
+      <a href="mailto:jcmaker0627@gmail.com">jcmaker0627@gmail.com</a><span class="sep">|</span>
+      <a href="https://github.com/jcmaker">github.com/jcmaker</a><span class="sep">|</span>
+      <a href="https://www.linkedin.com/in/justin-cho-39850a1b0/">linkedin.com/in/justin-cho</a><span class="sep">|</span>
+      <a href="https://justincho.dev">justincho.dev</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>소개</h2>
+    <p class="summary">상용 LMS(무아클래스), 4개 대학 실전 AI 평가 SaaS(Quest-On), 장관상 수상 AI 사고분석 플랫폼(DashPi/AIGO) 등 현장 문제를 풀스택 개발·AI 통합·운영까지 끝까지 해결하는 개발자입니다.</p>
+  </section>
+
+  <section>
+    <h2>경력</h2>
+    
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">글로우업리즈 (GlowUpRizz) — 소프트웨어 개발자</span>
+        <span class="item-meta">서울 · 2026.09 – 현재</span>
+      </div>
+      <ul>
+        <li>상용 LMS(무아클래스) 정기결제일 변경 기능 배포 및 결제 누락 결함 사전 차단 (앱 로그 ERROR 0건)</li>
+        <li>자동 환불 견적 로직(대상 578명) 구현 · 종료 강의 수강생 601건 운영 이관 · 자료 245건 무오류 등록</li>
+        <li>관리자 Cmd+K 검색(+0.7KB, 서버요청 0건) · 테이블 UX 개선(228→106px) · 퀘스트 자동 승인(40/41)</li>
+        <li>사내 숏폼 도구(rizz-shorts) 단독 구축·이관 및 고정 프록시로 YouTube IP 차단 해결</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Quest-On — 공동창업자 · 리드 프로덕트 엔지니어</span>
+        <span class="item-meta">서울 · 2025.08 – 현재</span>
+      </div>
+      <ul>
+        <li>AI 평가 SaaS 핵심 E2E(출제·응시·권한·AI 가채점·승인) 설계·개발 (1개월 검증 → 3개월 실전 고도화)</li>
+        <li>4개 대학(홍익·동국·한양·고려) 실전 운영: 누적 441회 응시 · 교수자 재사용 3/3(100%)</li>
+        <li>교수자 루브릭 기반 가채점 + 최종 승인 플로우로 채점 업무 10시간 → 2시간(약 80%) 단축</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>주요 프로젝트</h2>
+    
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">DashPi / AIGO <span class="item-role">· AI 분석·서버·웹/앱 1인 개발 리드 (5인 팀)</span></span>
+        <span class="item-meta">2026.06 – 2026.11</span>
+      </div>
+      <ul>
+        <li>Raspberry Pi 5 + YOLO·ByteTrack·LLM 기반 교통사고 영상 AI 분석 플랫폼(단말기·웹·앱) 구축</li>
+        <li>Python 자동 테스트 207개 · 팀 가드레일(ADR 15건) · Railway 자동 배포 (장관상 포함 3관왕)</li>
+      </ul>
+      <div class="tech">Python, FastAPI, TypeScript, Next.js, Expo, YOLO, ByteTrack, Railway · <a href="https://github.com/jcmaker/aigo">github.com/jcmaker/aigo</a></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">3D 프린터 관리 시스템 <span class="item-role">· 풀스택 단독 개발·운영</span></span>
+        <span class="item-meta">2023.07 – 2025.06</span>
+      </div>
+      <ul>
+        <li>학기당 약 400명 사용 캠퍼스 운영 시스템 2년 단독 유지보수 · 학교 계정 연동으로 입력 항목 8→1개 축소</li>
+      </ul>
+      <div class="tech">Next.js, React, Tailwind CSS · <a href="https://design3dprinter.vercel.app/">design3dprinter.vercel.app</a></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">PRD Maker <span class="item-role">· 오픈소스 제작·메인테이너</span></span>
+        <span class="item-meta">2026.07 – 현재</span>
+      </div>
+      <ul>
+        <li>Claude Code·Codex용 인터뷰 기반 PRD 생성 플러그인 오픈소스 운영 (GitHub 17 Stars · 8 Forks)</li>
+      </ul>
+      <div class="tech">Python, Markdown · <a href="https://github.com/jcmaker/prd-maker">github.com/jcmaker/prd-maker</a></div>
+    </div>
+    <p class="note-link">그 외 멀티테넌트 AI 이슈 트래커(GTEC Board · gtec-board.org) 등 전체 프로젝트: justincho.dev</p>
+  </section>
+
+  <section>
+    <h2>기술 스택</h2>
+    <div class="skills-grid">
+      <div class="k">Core &amp; Frontend</div><div class="v">TypeScript, Python, SQL · Next.js, React, React Native (Expo), Tailwind CSS</div>
+      <div class="k">Backend &amp; AI</div><div class="v">FastAPI, Node.js, PostgreSQL (Supabase), Prisma · OpenAI API, LLM Workflows &amp; Eval, MCP, YOLO, ByteTrack</div>
+      <div class="k">Infra &amp; AI Dev</div><div class="v">Railway, Vercel, Docker, GitHub Actions, Pytest · Claude Code, Codex, Cursor, Orca (Multi-Agent)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>수상 및 학력</h2>
+    <ul class="awards">
+      <li><span class="yr">2026</span><span><strong>GTEC Design &amp; Engineering Fair</strong> — 산업통상부 장관상 (금상 · 1위) · DashPi/AIGO</span></li>
+      <li><span class="yr">2026</span><span><strong>경기도 지산학 미래성장페어 (GAIA)</strong> — 경기도경제과학진흥원장상 (대상 · 1위) · DashPi/AIGO</span></li>
+      <li><span class="yr">2026</span><span><strong>AI기반 경기도형 로컬크리에이터 경진대회</strong> — 경기과학기술대학교 총장상 (대상 · 1위) · DashPi/AIGO</span></li>
+      <li><span class="yr">2026</span><span><strong>경기과학기술대학교 G-창업리그</strong> 최우수상 (2위 · Quest-On) · AX 인재전쟁 상위 10% · KTVF Top 12 · Primer 예비 멘토링</span></li>
+    </ul>
+    <div class="item-head" style="margin-top:8px; padding-top:6px; border-top:1px dashed var(--line);">
+      <span class="item-title" style="font-size:10px;">경기과학기술대학교 디자인공학과</span>
+      <span class="item-meta">2023.02 – 2027.02 (졸업 예정) · 학점 3.95 / 4.5</span>
+    </div>
+  </section>
+</div>
+</body>
 </html>

@@ -350,15 +350,44 @@ export const projects: ProjectCaseStudy[] = [
       ko: "2026.06 – 2026.11",
     },
     resumeRole: {
-      en: "Solo Lead for AI, Backend, Web & Mobile · 5-person team",
-      ko: "AI 분석·백엔드·웹/앱 1인 개발 리드 · 5인 팀",
+      en: "Solo Lead for AI, Backend, Web & Mobile (5-person team)",
+      ko: "AI 분석·백엔드·웹/앱 1인 개발 리드 (5인 팀)",
+    },
+    compactRole: {
+      en: "Solo Lead (AI, Backend, Web & Mobile · 5-person team)",
+      ko: "AI 분석·서버·웹/앱 1인 개발 리드 (5인 팀)",
     },
     resumeSummary: {
       en: "Built an end-to-end AI accident-analysis platform paired with a Raspberry Pi 5 recording device using YOLO, ByteTrack, and LLM re-observation to generate structured incident reports (fault reference range, key violation evidence, second-by-second timeline). Shipped hardware-free video upload via web/mobile (AIGO), passed 207 Python tests, and set up team guardrails (secret scanning, PR templates, 15 ADRs) with automated Railway deploys. (3x 1st-place winner incl. Minister's Award)",
       ko: "Raspberry Pi 5 사고 전후 영상 보존 단말기와 연계해 YOLO 객체 탐지·ByteTrack 추적·장면 재관찰 기반 AI 사고 리포트(예상 과실 범위, 12대 중과실 근거, 초 단위 타임라인)를 제공하는 풀스택·모바일 플랫폼 구축. 단말기 없이 블랙박스 영상 업로드만으로 분석하는 웹·앱(AIGO) 구현, Python 자동화 테스트 207개 통과, 팀 가드레일(비밀값 검사·PR 템플릿·ADR 15건) 및 Railway 자동 배포 구축. (산업통상부 장관상 · 경기도경제과학진흥원장상 · 총장상 3관왕)",
     },
+    resumeBullets: [
+      {
+        en: "Built an AI accident-analysis platform paired with a Raspberry Pi 5 recording device using FastAPI, YOLO, ByteTrack, and LLM scene re-observation to generate structured incident reports (fault reference range, 12 major violations evidence, second-by-second timeline).",
+        ko: "Raspberry Pi 5 사고 전후 영상 보존 단말기와 연계해 YOLO 객체 탐지·ByteTrack 추적·장면 재관찰 기반 AI 사고 리포트(예상 과실 범위, 12대 중과실 근거, 초 단위 타임라인) 생성 플랫폼 구축",
+      },
+      {
+        en: "Implemented hardware-free web and mobile (AIGO) apps running the same analysis engine on uploaded dashcam footage.",
+        ko: "단말기 없이 기존 블랙박스 영상 업로드만으로 동일 분석 엔진을 실행하는 웹·모바일 앱(AIGO) 아키텍처 구현",
+      },
+      {
+        en: "Passed 207 Python (Pytest) automated tests, established team guardrails (secret scanning, PR templates, 15 ADRs), and automated Railway deployments.",
+        ko: "Python 자동화 테스트 207개 통과, 팀 협업 가드레일(비밀값 검사·PR 템플릿·ADR 15건) 및 Railway 자동 배포 체계 구축",
+      },
+    ],
+    compactBullets: [
+      {
+        en: "Built AI traffic accident analysis platform (Raspberry Pi 5 + YOLO, ByteTrack, LLM) with hardware-free web/mobile video upload.",
+        ko: "Raspberry Pi 5 + YOLO·ByteTrack·LLM 기반 교통사고 영상 AI 분석 플랫폼(단말기·웹·앱) 구축",
+      },
+      {
+        en: "Passed 207 Python tests, established 15 ADRs & CI guardrails, and shipped automated Railway deploys (3x 1st-place winner incl. Minister's Award).",
+        ko: "Python 자동 테스트 207개 · 팀 가드레일(ADR 15건) · Railway 자동 배포 (장관상 포함 3관왕)",
+      },
+    ],
     resumeTech: [
       "Python",
+      "FastAPI",
       "TypeScript",
       "Next.js",
       "React Native (Expo)",
@@ -366,6 +395,16 @@ export const projects: ProjectCaseStudy[] = [
       "ByteTrack",
       "LLM",
       "Raspberry Pi",
+      "Railway",
+    ],
+    compactTech: [
+      "Python",
+      "FastAPI",
+      "TypeScript",
+      "Next.js",
+      "Expo",
+      "YOLO",
+      "ByteTrack",
       "Railway",
     ],
     team: {
@@ -514,6 +553,7 @@ export const projects: ProjectCaseStudy[] = [
     ],
     technologies: [
       "Python",
+      "FastAPI",
       "TypeScript",
       "Next.js",
       "React Native (Expo)",
@@ -523,13 +563,7 @@ export const projects: ProjectCaseStudy[] = [
       "Raspberry Pi",
       "Railway",
     ],
-    cardTechnologies: [
-      "Python",
-      "Next.js",
-      "React Native",
-      "YOLO",
-      "ByteTrack",
-    ],
+    cardTechnologies: ["Python", "FastAPI", "Next.js", "React Native", "YOLO"],
     screenshots: [],
     links: {
       github: "https://github.com/jcmaker/aigo",
@@ -572,7 +606,24 @@ export const projects: ProjectCaseStudy[] = [
       en: "Solo-built and operated for ~2 years (~400 students/semester); school account integration reduced student input fields from 8 to 1.",
       ko: "학기당 약 400명이 사용하는 학과 3D 프린터 운영 시스템을 약 2년간 단독 유지보수·운영하고, 학교 계정 연동으로 학생 입력 항목을 8개에서 1개로 축소.",
     },
+    resumeBullets: [
+      {
+        en: "Designed, built, and maintained the department 3D printer operations system solo for ~2 years (~400 students/semester).",
+        ko: "학기당 약 400명이 사용하는 학과 3D 프린터 운영 시스템을 약 2년간 단독 설계·개발·유지보수",
+      },
+      {
+        en: "Built real-time status monitoring, queues, and instructor dashboards with school account integration, cutting student input fields from 8 to 1.",
+        ko: "학교 계정 연동 기반 실시간 장비 모니터링·대기열·교수자 대시보드로 학생 입력 항목을 8개에서 1개로 축소",
+      },
+    ],
+    compactBullets: [
+      {
+        en: "Operated solo for ~2 years (~400 students/semester); school-account integration cut required student input fields from 8 to 1.",
+        ko: "학기당 약 400명 사용 캠퍼스 운영 시스템 2년 단독 유지보수 · 학교 계정 연동으로 입력 항목 8→1개 축소",
+      },
+    ],
     resumeTech: ["Next.js", "React", "Tailwind CSS"],
+    compactTech: ["Next.js", "React", "Tailwind CSS"],
     role: {
       en: "Solo Full-stack Developer",
       ko: "풀스택 단독 개발·운영",
@@ -731,14 +782,31 @@ export const projects: ProjectCaseStudy[] = [
       ko: "2026.07 – 현재",
     },
     resumeRole: {
-      en: "Creator & Maintainer",
-      ko: "제작·메인테이너",
+      en: "Open-source Creator & Maintainer",
+      ko: "오픈소스 제작·메인테이너",
     },
     resumeSummary: {
       en: "Open-source PRD generation workflow tool for AI coding agents (Claude Code & Codex) — GitHub 17 Stars · 8 Forks (2026-12 snapshot).",
       ko: "AI 코딩 에이전트(Claude Code·Codex)용 오픈소스 PRD 생성 워크플로우 도구 · GitHub 17 Stars · 8 Forks (2026-12 기준).",
     },
+    resumeBullets: [
+      {
+        en: "Built an interview-driven PRD.md generator plugin for Claude Code and Codex to prevent scope drift and enforce verifiable acceptance criteria.",
+        ko: "Claude Code·Codex 등 AI 코딩 에이전트의 과설계·범위 이탈을 방지하는 인터뷰 기반 PRD.md 생성 오픈소스 플러그인 개발",
+      },
+      {
+        en: "Shipped adaptive interview depth and a markdown structure linter — GitHub 17 Stars · 8 Forks (2026-12 snapshot).",
+        ko: "적응형 인터뷰·구조 린터 구현 및 오픈소스 운영 — GitHub 17 Stars · 8 Forks (2026-12 기준)",
+      },
+    ],
+    compactBullets: [
+      {
+        en: "Interview-driven PRD generator plugin for Claude Code & Codex to prevent agent scope drift (17 GitHub Stars · 8 Forks).",
+        ko: "Claude Code·Codex용 인터뷰 기반 PRD 생성 플러그인 오픈소스 운영 (GitHub 17 Stars · 8 Forks)",
+      },
+    ],
     resumeTech: ["Python", "Markdown", "Claude Code", "Codex"],
+    compactTech: ["Python", "Markdown"],
     role: {
       en: "Creator & Maintainer",
       ko: "제작·메인테이너",
@@ -870,7 +938,13 @@ export const projects: ProjectCaseStudy[] = [
       en: "Real-time multi-tenant issue tracker with keyboard-first workflows and an org-scoped AI agent for task creation, search, and summarization.",
       ko: "키보드 중심 실시간 멀티테넌트 이슈 트래커 및 조직 범위 AI 에이전트 단독 구축.",
     },
-    resumeTech: ["Next.js", "Convex", "Clerk", "Vercel AI SDK"],
+    resumeBullets: [
+      {
+        en: "Built and operated a keyboard-first real-time multi-tenant issue tracker with an org-scoped AI agent for campus and product teams.",
+        ko: "캠퍼스·제품 팀을 위한 키보드 중심 실시간 멀티테넌트 이슈 트래커 및 조직 범위 AI 에이전트 단독 구축·Live 베타 운영",
+      },
+    ],
+    resumeTech: ["Next.js", "TypeScript", "Clerk"],
     role: {
       en: "Solo Full-stack & AI Builder",
       ko: "풀스택·AI 통합 단독 구축",

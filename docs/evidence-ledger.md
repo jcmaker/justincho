@@ -6,7 +6,7 @@ Policy: only **Confirmed/public** values may appear on the website or PDFs. Conf
 
 | Claim | Value | Scope | Source | Status |
 |---|---|---|---|---|
-| GlowUpRizz role & tenure | Developer (`개발자`), Seoul, Sep 2026 – Present (`2026.09 – 현재`) | Individual | Owner confirmation (2026-12-13) | Confirmed/public |
+| GlowUpRizz role & tenure | Software Engineer (`소프트웨어 개발자`), Seoul, Sep 2026 – Present (`2026.09 – 현재`) | Individual | Owner confirmation (2026-12-13) | Confirmed/public |
 | Mua Class (`무아클래스`) recurring billing-date updates | Pre-launch catch of missed-billing defect; deployed with `0 ERROR` logs in production | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
 | Mua Class (`무아클래스`) refund estimation & migration | Auto refund estimation (359 lifetime & 219 3-month accounts); `601 ACTIVE` enrollment migration; 245 course resources registered with 0 errors | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
 | Mua Class (`무아클래스`) admin UX & quest automation | `Cmd+K` navigation (`+0.7KB gzip`, 0 server requests for menu search); 4 table-UX PRs (row height `228px → 106px`); tiered-reward quest verification (`40/41` auto-approved) | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
@@ -20,8 +20,9 @@ Policy: only **Confirmed/public** values may appear on the website or PDFs. Conf
 | Quest-On live URL & stack | `https://quest-on.app`; Next.js, TypeScript, PostgreSQL/Supabase, Clerk, Prisma, OpenAI API | Product | Repo / GitHub homepage | Confirmed/public |
 | Quest-On actual exams (11), registered users (350+), paid adoption | — | Team | Unverified secondary CV | Needs verification — **excluded** |
 | DashPi / AIGO role & timeline | Solo Lead for AI, Backend, Web & Mobile (5-person team), Jun 2026 – Nov 2026 (`2026.06 – 2026.11`) | Individual / team | Owner confirmation (2026-12-13) | Confirmed/public |
-| DashPi / AIGO technical scope | Raspberry Pi 5 recording device + YOLO + ByteTrack + LLM scene re-observation → AI accident report (fault reference range, 12 major violations evidence, 1s timeline); hardware-free video upload web/mobile (AIGO) | Individual / product | Owner confirmation + repos (`jcmaker/aigo`, `jcmaker/DashPi`) | Confirmed/public |
-| DashPi / AIGO engineering quality | 207 Python automated tests passing; secret scanning, PR templates, 15 ADRs, automated Railway deploys | Individual ownership | Owner confirmation (2026-12-13) | Confirmed/public |
+| DashPi / AIGO technical scope | Raspberry Pi 5 recording device + FastAPI/Python + YOLO + ByteTrack + LLM scene re-observation → AI accident report (fault reference range, 12 major violations evidence, 1s timeline); hardware-free video upload web/mobile (AIGO) | Individual / product | Owner confirmation + repos (`jcmaker/aigo`, `jcmaker/DashPi`) | Confirmed/public |
+| DashPi / AIGO engineering quality | 207 Python (Pytest) automated tests passing; secret scanning, PR templates, 15 ADRs, automated Railway deploys | Individual ownership | Owner confirmation (2026-12-13) | Confirmed/public |
+| Core skill & AI dev tooling | TypeScript, Python, SQL, Next.js, React, React Native (Expo), Tailwind CSS, FastAPI, Node.js, PostgreSQL (Supabase), Prisma, OpenAI API, LLM Workflows & Eval, MCP, YOLO, ByteTrack, Railway, Vercel, Docker, GitHub Actions, Pytest, Claude Code, Codex, Cursor, Orca (Multi-Agent) | Individual | Owner confirmation (2026-12-13) | Confirmed/public |
 | DashPi / AIGO legal fault judgment | Reference range only — legal fault determination is out of scope | Product boundary | Architecture / owner policy | Confirmed boundary |
 | 3D Printer Management System | `2023.07 – 2025.06`; ~400 students/semester; ~2 years solo maintenance/ops; school account integration reduced student input fields `8 → 1` | Individual / product | Owner confirmation + README | Confirmed/public |
 | PRD Maker stars & forks | `2026.07 – Present`; 17 stars, 8 forks (2026-12 snapshot) | Open source | GitHub snapshot (2026-12) | Confirmed/public |
@@ -41,6 +42,7 @@ Policy: only **Confirmed/public** values may appear on the website or PDFs. Conf
 | Justin sales ownership ("securing pilots") | Previously claimed | Individual | BD co-founder owns outreach | **Excluded** |
 | Private PII (phone, home address, DOB) | Private | Individual | Public resume/site privacy policy | **Excluded** from public web/PDF |
 | Internal LMS repo name (`rizz-lms`) | Use official product name `무아클래스` / `Mua Class` | Individual / company | Owner feedback (2026-12-13) | **Excluded** from public web/PDF |
+| `Convex`, `Vercel AI SDK` in skills & resumes | Removed from skills section and all resume variants | Individual | Owner confirmation (2026-12-13) | **Excluded** from skills & resumes |
 | Campus-wide printer adoption % | Unspecified reduction claims | — | No measured % | **Excluded** |
 
 ## Attribution rules
