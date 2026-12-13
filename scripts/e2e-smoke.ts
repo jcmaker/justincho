@@ -19,10 +19,12 @@ async function main() {
   await check("/en");
   await check("/ko");
   await check("/en/projects/quest-on");
+  await check("/en/projects/dashpi-aigo");
   await check("/en/projects/printer");
   await check("/en/projects/gtec-board");
   await check("/en/projects/prd-maker");
   await check("/ko/projects/quest-on");
+  await check("/ko/projects/dashpi-aigo");
 
   // language switch keeps project
   await page.goto(`${base}/en/projects/quest-on`, { waitUntil: "networkidle" });

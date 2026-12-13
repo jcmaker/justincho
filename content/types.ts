@@ -47,6 +47,14 @@ export type ProjectCaseStudy = {
   oneLine: LocalizedString;
   summary: LocalizedString;
   timeline?: LocalizedString;
+  resumePeriod?: LocalizedString;
+  resumeRole?: LocalizedString;
+  compactRole?: LocalizedString;
+  resumeSummary?: LocalizedString;
+  resumeBullets?: LocalizedString[];
+  compactBullets?: LocalizedString[];
+  resumeTech?: string[];
+  compactTech?: string[];
   phases?: BuildPhase[];
   team?: LocalizedString;
   role: LocalizedString;
@@ -72,6 +80,7 @@ export type ProjectCaseStudy = {
   links: {
     live?: string;
     github?: string;
+    githubSecondary?: string;
   };
 };
 
@@ -80,19 +89,29 @@ export type ExperienceItem = {
   title: LocalizedString;
   when: LocalizedString;
   bullets: LocalizedString[];
+  compactBullets: LocalizedString[];
 };
 
 export type Award = {
   year: string;
   name: LocalizedString;
+  lead: LocalizedString;
+  detail: LocalizedString;
   priority: number;
   resume?: boolean;
+};
+
+export type CompactAward = {
+  year: string;
+  lead: LocalizedString;
+  detail: LocalizedString;
 };
 
 export type SkillGroup = {
   id: string;
   label: LocalizedString;
   items: string[];
+  resumeDisplay: string;
 };
 
 export type Capability = {

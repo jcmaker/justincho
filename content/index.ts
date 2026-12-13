@@ -1,6 +1,7 @@
 import {
   awards,
   capabilities,
+  compactAwards,
   experience,
   outcomes,
   resumeCopy,
@@ -22,6 +23,7 @@ export type { Language, ProjectCaseStudy } from "./types";
 export {
   awards,
   capabilities,
+  compactAwards,
   EDUCATION,
   experience,
   METRICS,
@@ -73,24 +75,68 @@ export function getProject(slug: string): ProjectCaseStudy | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-export function getResumeProjects(lang: Language) {
-  // Quest-On is covered in Experience — keep Selected Projects non-duplicative.
-  const order = ["printer", "gtec-board", "prd-maker", "clear-box"];
-  return order
+function mapResumeProjects(
+  slugs: string[],
+  lang: Language,
+  variant: "compact" | "detailed",
+) {
+  return slugs
     .map((slug) => getProject(slug))
     .filter((p): p is ProjectCaseStudy => Boolean(p))
-    .map((p) => ({
-      name: t(p.name, lang),
-      oneLine: t(p.oneLine, lang),
-      role: t(p.role, lang),
-      impact: p.impact[0]
-        ? `${p.impact[0].value} — ${t(p.impact[0].label, lang)}`
-        : undefined,
-      tech: p.cardTechnologies.join(", "),
-      live: p.links.live,
-      github: p.links.github,
-      status: p.status,
-    }));
+    .map((p) => {
+      const bulletsSource =
+        variant === "compact"
+          ? (p.compactBullets ?? p.resumeBullets)
+          : (p.resumeBullets ?? p.compactBullets);
+      const roleSource =
+        variant === "compact"
+          ? (p.compactRole ?? p.resumeRole ?? p.role)
+          : (p.resumeRole ?? p.role);
+      const techSource =
+        variant === "compact"
+          ? (p.compactTech ?? p.resumeTech ?? p.cardTechnologies)
+          : (p.resumeTech ?? p.cardTechnologies);
+      const allLinks = [
+        p.links.live,
+        p.links.github,
+        p.links.githubSecondary,
+      ].filter((u): u is string => Boolean(u));
+      const links = variant === "compact" ? allLinks.slice(0, 1) : allLinks;
+      return {
+        slug: p.slug,
+        name: t(p.name, lang),
+        period: p.resumePeriod ? t(p.resumePeriod, lang) : undefined,
+        role: t(roleSource, lang),
+        bullets: bulletsSource
+          ? bulletsSource.map((b) => t(b, lang))
+          : [t(p.resumeSummary ?? p.oneLine, lang)],
+        tech: techSource.join(", "),
+        links,
+        status: p.status,
+      };
+    });
+}
+
+export function getCompactResumeProjects(lang: Language) {
+  // Option A (1p diet): 3 flagship non-experience projects; GTEC Board delegated to 1-line note.
+  return mapResumeProjects(
+    ["dashpi-aigo", "printer", "prd-maker"],
+    lang,
+    "compact",
+  );
+}
+
+export function getResumeProjects(lang: Language) {
+  // Option B (2p detailed): all 4 non-experience projects.
+  return mapResumeProjects(
+    ["dashpi-aigo", "printer", "prd-maker", "gtec-board"],
+    lang,
+    "detailed",
+  );
+}
+
+export function getCompactResumeAwards() {
+  return compactAwards;
 }
 
 export function getResumeAwards() {

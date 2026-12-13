@@ -1,161 +1,198 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Justin Cho — AI Product Engineer</title>
-    <style>
-      :root {
-        --ink: #14161a;
-        --muted: #555b66;
-        --line: #d9dde3;
-        --accent: #1a1a1a;
-      }
-      * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
-      body {
-        font-family: -apple-system, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-        color: var(--ink);
-        font-size: 10.2px;
-        line-height: 1.45;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .page {
-        width: 210mm;
-        min-height: 297mm;
-        margin: 0 auto;
-        padding: 12mm 14mm;
-      }
-      header { border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 10px; }
-      h1 { font-size: 24px; margin: 0 0 2px; letter-spacing: -0.3px; }
-      .role { font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 0 0 2px; }
-      .sub { font-size: 9.8px; color: var(--muted); margin: 0 0 6px; }
-      .contact { font-size: 9.8px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
-      .contact a { color: var(--muted); text-decoration: none; }
-      .contact span.sep { color: var(--line); }
-      h2 {
-        font-size: 10.5px;
-        text-transform: uppercase;
-        color: var(--accent);
-        border-bottom: 1px solid var(--line);
-        padding-bottom: 3px;
-        margin: 11px 0 6px;
-        font-weight: 800;
-      }
-      .summary { color: var(--muted); margin: 0; }
-      .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-      .job-title { font-weight: 700; font-size: 11px; }
-      .job-meta { color: var(--muted); font-size: 9.8px; white-space: nowrap; }
-      ul { margin: 4px 0 0; padding-left: 15px; }
-      li { margin-bottom: 2.5px; }
-      .proj { margin-bottom: 7px; }
-      .proj-name { font-weight: 700; }
-      .proj-stack { color: var(--muted); }
-      .proj-link { color: var(--muted); font-size: 9.5px; }
-      .skills-grid { display: grid; grid-template-columns: 110px 1fr; gap: 3px 10px; }
-      .skills-grid .k { font-weight: 700; }
-      .skills-grid .v { color: var(--muted); }
-      .awards .yr { display: inline-block; min-width: 34px; font-weight: 700; }
-      .two { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0 22px; }
-      .edu-note { color: var(--muted); margin: 2px 0 0; }
-      @page { size: A4; margin: 0; }
-    </style>
-  </head>
-  <body>
-    <div class="page">
-      <header>
-        <h1>Justin Cho</h1>
-        <p class="role">AI Product Engineer</p>
-        <p class="sub">Full-stack · Applied AI · B2B SaaS</p>
-        <div class="contact">
-          <span>Seoul, South Korea</span><span class="sep">|</span>
-          <a href="mailto:jcmaker0627@gmail.com">jcmaker0627@gmail.com</a><span class="sep">|</span>
-          <a href="https://github.com/jcmaker">github.com/jcmaker</a><span class="sep">|</span>
-          <a href="https://www.linkedin.com/in/justin-cho-39850a1b0/">linkedin.com/in/justin-cho</a><span class="sep">|</span>
-          <a href="https://justincho.dev">justincho.dev</a>
-        </div>
-      </header>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Justin Cho — Full-stack Engineer · Applied AI</title>
+<style>
 
-      <section>
-        <h2>SUMMARY</h2>
-        <p class="summary">AI Product Engineer and startup co-founder who turns operational problems into deployable AI products. Built Quest-On end-to-end and operated it in live university exam environments, reducing grading work by approximately 80% through automated rubric evaluation. Also shipped a campus operations system used by around 400 students per semester. Works primarily with TypeScript/Next.js, Python, PostgreSQL/Supabase, and LLM application systems.</p>
-      </section>
+  :root {
+    --ink: #14161a;
+    --muted: #525866;
+    --subtle: #6b7280;
+    --line: #d9dde3;
+    --accent: #111827;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  .page {
+    width: 210mm;
+    margin: 0 auto;
+    padding: 15mm 16mm;
+  }
+  header {
+    border-bottom: 1.8px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.4px; font-weight: 800; }
+  .role { font-size: 11.5px; font-weight: 700; color: var(--accent); margin: 0; }
+  .sub { font-size: 9.6px; color: var(--muted); margin: 3px 0 6px; }
+  .contact { font-size: 9.2px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .contact span.sep { color: var(--line); }
+  h2 {
+    font-size: 10.2px;
+    font-weight: 800;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3px;
+    margin: 13px 0 7px;
+    letter-spacing: 0.02em;
+  }
+  .summary { color: #2b303a; margin: 0; line-height: 1.55; }
+  .item { margin-bottom: 9px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .item-title { font-weight: 700; color: var(--ink); }
+  .item-role { font-weight: 500; color: var(--muted); font-size: 9.4px; }
+  .item-meta { color: var(--muted); font-size: 9.2px; white-space: nowrap; }
+  ul { margin: 4px 0 0; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+  .tech { color: var(--subtle); font-size: 8.9px; margin-top: 3px; }
+  .skills-grid { display: grid; grid-template-columns: 108px 1fr; gap: 4px 12px; }
+  .skills-grid .k { font-weight: 700; color: var(--ink); }
+  .skills-grid .v { color: var(--muted); }
+  .awards { list-style: none; padding-left: 0; margin: 0; }
+  .awards li { display: flex; gap: 10px; margin-bottom: 3.5px; }
+  .awards .yr { font-weight: 700; min-width: 34px; color: var(--accent); }
+  .note-link { color: var(--subtle); font-size: 9px; margin-top: 4px; }
+  @page { size: A4; margin: 0; }
 
-      <section>
-        <h2>EXPERIENCE</h2>
-        <div class="job">
-          <div class="job-head">
-            <span class="job-title">Quest-On — Co-Founder &amp; Lead Product Engineer</span>
-            <span class="job-meta">Seoul, Korea · Aug 2025 – Present</span>
-          </div>
-          <ul>
-            <li>Translated university assessment workflows into product requirements and implemented the core E2E flow of an AI assessment SaaS within one month to begin initial validation. Then hardened the product to a level ready for live university exams within about three months.</li><li>Designed and implemented the full-stack system across exam authoring, submissions, role-based access, AI-assisted rubric evaluation, and result review using Next.js, PostgreSQL/Supabase, Clerk, and an OpenAI-powered evaluation layer.</li><li>Partnered with the business-development co-founder and instructors to convert field requirements into product features and operated the service in live university exam environments.</li><li>Reduced grading work from approximately 10 hours to about 2 hours through automated rubric-based evaluation and structured feedback.</li>
-          </ul>
-        </div>
-      </section>
 
-      <section>
-        <h2>SELECTED PROJECTS</h2>
-        
-      <div class="proj">
-        <div><span class="proj-name">3D Printer Management System</span> — Campus operations system used by ~400 students per semester</div>
-        <div class="proj-stack">Full-stack builder (solo) · ~400 — Students per semester</div>
-        <div class="proj-stack">Tech: Next.js, React, Tailwind CSS</div>
-        <div class="proj-link">https://design3dprinter.vercel.app/ · https://github.com/jcmaker/design3dprinter</div>
-      </div>
-      <div class="proj">
-        <div><span class="proj-name">GTEC Board</span> — AI-assisted project management platform for campus and product teams</div>
-        <div class="proj-stack">Built end-to-end (full-stack + AI integration) · Live — Deployed multi-tenant beta with AI agent</div>
-        <div class="proj-stack">Tech: Next.js, Convex, Clerk, Vercel AI SDK</div>
-        <div class="proj-link">https://gtec-board.org/</div>
-      </div>
-      <div class="proj">
-        <div><span class="proj-name">PRD Maker</span> — Open-source workflow tool for AI coding agents</div>
-        <div class="proj-stack">Author &amp; maintainer · 6 — GitHub stars (snapshot)</div>
-        <div class="proj-stack">Tech: Python, Markdown, Claude Code, Codex</div>
-        <div class="proj-link">https://github.com/jcmaker/prd-maker</div>
-      </div>
-      <div class="proj">
-        <div><span class="proj-name">Clear Box / DashPi (In progress)</span> — Offline-first Raspberry Pi accident-analysis system</div>
-        <div class="proj-stack">Team contributor / product &amp; systems exploration · WIP — In progress — not production impact</div>
-        <div class="proj-stack">Tech: Raspberry Pi, YOLO, ByteTrack</div>
-        <div class="proj-link">https://github.com/jcmaker/DashPi</div>
-      </div>
-      </section>
-
-      <section>
-        <h2>EDUCATION</h2>
-        <div class="job-head">
-          <span class="job-title">Gyeonggi University of Science and Technology</span>
-          <span class="job-meta">2023 – Present</span>
-        </div>
-        <div>Department of Design Engineering</div>
-        <p class="edu-note">Interdisciplinary coursework across product design, digital fabrication, embedded systems, and software prototyping.</p>
-      </section>
-
-      <div class="two">
-        <section>
-          <h2>TECHNICAL SKILLS</h2>
-          <div class="skills-grid">
-      <div class="k">Core Engineering</div>
-      <div class="v">TypeScript, JavaScript, Python, SQL</div>
-      <div class="k">Product &amp; Frontend</div>
-      <div class="v">Next.js, React, React Native / Expo, Tailwind CSS, Three.js</div>
-      <div class="k">Backend &amp; Data</div>
-      <div class="v">Node.js, FastAPI, PostgreSQL, Supabase, Convex, Prisma</div>
-      <div class="k">Applied AI</div>
-      <div class="v">LLM orchestration, OpenAI API, Vercel AI SDK, Rubric-based evaluation</div>
-      <div class="k">AI Coding Tools</div>
-      <div class="v">Cursor, Claude Code, Codex</div>
-      <div class="k">Infrastructure</div>
-      <div class="v">Docker, Vercel, Git</div></div>
-        </section>
-        <section>
-          <h2>AWARDS &amp; SELECTIONS</h2>
-          <ul class="awards"><li><span class="yr">2026</span> Grand Prize — AI-based Gyeonggi Local Creator Startup Competition</li><li><span class="yr">2026</span> AX Talent War — Top 10% AI Talent Selection</li><li><span class="yr">2026</span> KTVF Startup Level Up Project — Top 12 Finalist</li><li><span class="yr">2025</span> SNAAC (Seoul National University Accelerator) — Final Round</li><li><span class="yr">2025</span> Startup Express (Korea University) — Final Round</li><li><span class="yr">2019</span> KoreaIT Academy — Web Service Development Competition 1st Place</li></ul>
-        </section>
-      </div>
+body {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.9px;
+  line-height: 1.42;
+  word-break: normal;
+}
+h2 { text-transform: uppercase; letter-spacing: 0.05em; }
+.item-title { font-size: 10.5px; }
+</style>
+</head>
+<body>
+<div class="page">
+  
+  <header>
+    <div class="head-top">
+      <h1>Justin Cho</h1>
+      <p class="role">Full-stack Engineer · Applied AI</p>
     </div>
-  </body>
+    <p class="sub">Product Engineering · TypeScript/Next.js · Python · Production AI Systems</p>
+    <div class="contact">
+      <span>Seoul, South Korea</span><span class="sep">|</span>
+      <a href="mailto:jcmaker0627@gmail.com">jcmaker0627@gmail.com</a><span class="sep">|</span>
+      <a href="https://github.com/jcmaker">github.com/jcmaker</a><span class="sep">|</span>
+      <a href="https://www.linkedin.com/in/justin-cho-39850a1b0/">linkedin.com/in/justin-cho</a><span class="sep">|</span>
+      <a href="https://justincho.dev">justincho.dev</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">Full-stack Engineer specializing in Applied AI and end-to-end execution across commercial LMS billing (Mua Class), a live university AI assessment SaaS (Quest-On; 4 universities, 441 attempts), and a Minister's Award-winning AI accident-analysis platform (DashPi/AIGO).</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">GlowUpRizz — Software Engineer</span>
+        <span class="item-meta">Seoul, Korea · Sep 2026 – Present</span>
+      </div>
+      <ul>
+        <li>Shipped per-student recurring billing-date updates for production LMS (Mua Class), catching a missed-billing defect pre-launch (0 ERROR logs).</li>
+        <li>Automated refund estimation (578 accounts), ran live enrollment migration scripts (601 ACTIVE), and registered 245 resources with zero errors.</li>
+        <li>Built Cmd+K admin search (+0.7KB gzip, 0 server requests), condensed admin tables (228→106px), and shipped automated quest approval (40/41).</li>
+        <li>Architected and migrated rizz-shorts solo, bypassing Railway IP YouTube blocks with a dedicated static proxy.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">Quest-On — Co-Founder &amp; Lead Product Engineer</span>
+        <span class="item-meta">Seoul, Korea · Aug 2025 – Present</span>
+      </div>
+      <ul>
+        <li>Built core E2E AI assessment SaaS (authoring, RBAC, AI rubric pre-grading, instructor approval) in &lt;1 month; hardened for live exams in ~3 months.</li>
+        <li>Operated across 4 universities (Hongik, Dongguk, Hanyang, Korea Univ. / MBA): 441 cumulative attempts &amp; 3/3 (100%) instructor reuse.</li>
+        <li>Designed human-in-the-loop rubric evaluation with evidence summaries, reducing grading time from ~10h to ~2h (~80%, instructor-reported).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected Projects</h2>
+    
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">DashPi / AIGO <span class="item-role">· Solo Lead (AI, Backend, Web &amp; Mobile · 5-person team)</span></span>
+        <span class="item-meta">Jun 2026 – Nov 2026</span>
+      </div>
+      <ul>
+        <li>Built AI traffic accident analysis platform (Raspberry Pi 5 + YOLO, ByteTrack, LLM) with hardware-free web/mobile video upload.</li>
+        <li>Passed 207 Python tests, established 15 ADRs &amp; CI guardrails, and shipped automated Railway deploys (3x 1st-place winner incl. Minister's Award).</li>
+      </ul>
+      <div class="tech">Python, FastAPI, TypeScript, Next.js, Expo, YOLO, ByteTrack, Railway · <a href="https://github.com/jcmaker/aigo">github.com/jcmaker/aigo</a></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">3D Printer Management System <span class="item-role">· Solo Full-stack Developer</span></span>
+        <span class="item-meta">Jul 2023 – Jun 2025</span>
+      </div>
+      <ul>
+        <li>Operated solo for ~2 years (~400 students/semester); school-account integration cut required student input fields from 8 to 1.</li>
+      </ul>
+      <div class="tech">Next.js, React, Tailwind CSS · <a href="https://design3dprinter.vercel.app/">design3dprinter.vercel.app</a></div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">PRD Maker <span class="item-role">· Open-source Creator &amp; Maintainer</span></span>
+        <span class="item-meta">Jul 2026 – Present</span>
+      </div>
+      <ul>
+        <li>Interview-driven PRD generator plugin for Claude Code &amp; Codex to prevent agent scope drift (17 GitHub Stars · 8 Forks).</li>
+      </ul>
+      <div class="tech">Python, Markdown · <a href="https://github.com/jcmaker/prd-maker">github.com/jcmaker/prd-maker</a></div>
+    </div>
+    <p class="note-link">Additional projects including GTEC Board (multi-tenant AI issue tracker · gtec-board.org) at justincho.dev</p>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="k">Core &amp; Frontend</div><div class="v">TypeScript, Python, SQL · Next.js, React, React Native (Expo), Tailwind CSS</div>
+      <div class="k">Backend &amp; AI</div><div class="v">FastAPI, Node.js, PostgreSQL (Supabase), Prisma · OpenAI API, LLM Workflows &amp; Eval, MCP, YOLO, ByteTrack</div>
+      <div class="k">Infra &amp; AI Dev</div><div class="v">Railway, Vercel, Docker, GitHub Actions, Pytest · Claude Code, Codex, Cursor, Orca (Multi-Agent)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honors &amp; Education</h2>
+    <ul class="awards">
+      <li><span class="yr">2026</span><span><strong>Minister's Award (Gold / 1st Place)</strong> — GTEC Design &amp; Engineering Fair (MOTIR) · DashPi/AIGO</span></li>
+      <li><span class="yr">2026</span><span><strong>Grand Prize (1st Place, GBSA President's Award)</strong> — Gyeonggi Future Growth Fair (GAIA) · DashPi/AIGO</span></li>
+      <li><span class="yr">2026</span><span><strong>Grand Prize (1st Place, Univ. President's Award)</strong> — AI Gyeonggi Local Creator Competition · DashPi/AIGO</span></li>
+      <li><span class="yr">2026</span><span><strong>Excellence Award (2nd)</strong> — GTEC G-Startup League (Quest-On) · AX Talent War Top 10% · KTVF Top 12 · Primer Mentoring</span></li>
+    </ul>
+    <div class="item-head" style="margin-top:8px; padding-top:6px; border-top:1px dashed var(--line);">
+      <span class="item-title" style="font-size:10px;">Gyeonggi University of Science and Technology — Dept. of Design Engineering</span>
+      <span class="item-meta">Feb 2023 – Feb 2027 (Expected) · GPA 3.95 / 4.5</span>
+    </div>
+  </section>
+</div>
+</body>
 </html>

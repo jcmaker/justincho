@@ -2,12 +2,60 @@ import { METRICS } from "./shared";
 import type {
   Award,
   Capability,
+  CompactAward,
   ExperienceItem,
   Outcome,
   SkillGroup,
 } from "./types";
 
 export const experience: ExperienceItem[] = [
+  {
+    id: "glowuprizz",
+    title: {
+      en: "GlowUpRizz — Software Engineer",
+      ko: "글로우업리즈 (GlowUpRizz) — 소프트웨어 개발자",
+    },
+    when: {
+      en: "Seoul, Korea · Sep 2026 – Present",
+      ko: "서울 · 2026.09 – 현재",
+    },
+    bullets: [
+      {
+        en: "Engineered and shipped core billing and operational features for a production LMS (Mua Class), catching and fixing a missed-billing defect prior to launching per-student recurring billing-date updates (0 ERROR logs in production).",
+        ko: "상용 LMS(무아클래스) 정기결제 수강생별 결제일 변경 기능 개발 및 배포 전 결제 누락 결함 사전 차단 (앱 로그 ERROR 0건)",
+      },
+      {
+        en: "Implemented automated refund-estimation logic from business rules (359 lifetime & 219 3-month accounts), ran live enrollment migration scripts (601 ACTIVE enrollments), and registered 245 course resources with zero errors.",
+        ko: "환불 정책을 자동 환불 견적 로직으로 구현(대상 평생 359명 · 3개월 219명)하고, 종료 강의 수강생 601건 운영 이관 및 자료 245건 무오류 등록",
+      },
+      {
+        en: "Improved admin productivity with Cmd+K quick navigation (+0.7KB gzip, 0 server requests for menu search), 4 table-UX PRs (row height 228px → 106px), and automated quest verification with tiered rewards (40/41 auto-approved).",
+        ko: "관리자 백오피스 생산성 개선: Cmd+K 빠른 검색(+0.7KB gzip, 서버 요청 0건), 테이블 UX 개선 PR 4건(행 높이 228→106px), 선언문 퀘스트 자동 승인·차등 리워드(40/41 승인)",
+      },
+      {
+        en: "Built rizz-shorts solo and migrated it to company infrastructure, resolving Railway IP-based YouTube blocks via a dedicated static proxy.",
+        ko: "사내 숏폼 자동화 도구(rizz-shorts) 단독 설계·개발·인프라 이관 및 고정 프록시 구조로 Railway IP 기반 YouTube 차단 해결",
+      },
+    ],
+    compactBullets: [
+      {
+        en: "Shipped per-student recurring billing-date updates for production LMS (Mua Class), catching a missed-billing defect pre-launch (0 ERROR logs).",
+        ko: "상용 LMS(무아클래스) 정기결제일 변경 기능 배포 및 결제 누락 결함 사전 차단 (앱 로그 ERROR 0건)",
+      },
+      {
+        en: "Automated refund estimation (578 accounts), ran live enrollment migration scripts (601 ACTIVE), and registered 245 resources with zero errors.",
+        ko: "자동 환불 견적 로직(대상 578명) 구현 · 종료 강의 수강생 601건 운영 이관 · 자료 245건 무오류 등록",
+      },
+      {
+        en: "Built Cmd+K admin search (+0.7KB gzip, 0 server requests), condensed admin tables (228→106px), and shipped automated quest approval (40/41).",
+        ko: "관리자 Cmd+K 검색(+0.7KB, 서버요청 0건) · 테이블 UX 개선(228→106px) · 퀘스트 자동 승인(40/41)",
+      },
+      {
+        en: "Architected and migrated rizz-shorts solo, bypassing Railway IP YouTube blocks with a dedicated static proxy.",
+        ko: "사내 숏폼 도구(rizz-shorts) 단독 구축·이관 및 고정 프록시로 YouTube IP 차단 해결",
+      },
+    ],
+  },
   {
     id: "quest-on",
     title: {
@@ -20,20 +68,34 @@ export const experience: ExperienceItem[] = [
     },
     bullets: [
       {
-        en: "Translated university assessment workflows into product requirements and implemented the core E2E flow of an AI assessment SaaS within one month to begin initial validation. Then hardened the product to a level ready for live university exams within about three months.",
-        ko: "대학 평가 운영 흐름을 제품 요구사항으로 구체화하고, 한 달 이내에 AI 평가 SaaS의 핵심 E2E 플로우를 구현해 초기 검증을 시작했습니다. 이후 약 3개월 내 실제 대학 시험에 배포 가능한 수준으로 제품을 고도화했습니다.",
+        en: "Translated university assessment operations into product requirements and built the core E2E platform (authoring, submissions, RBAC, AI rubric pre-grading, instructor approval) with Next.js, TypeScript, PostgreSQL/Supabase, Clerk, and OpenAI API (validation E2E in <1 month; hardened for live exams in ~3 months).",
+        ko: "대학 서술형·과제 평가 E2E 시스템(출제·응시·권한·AI 루브릭 가채점·교수자 확정)을 Next.js·TypeScript·Supabase·Clerk·OpenAI API로 설계·개발 (1개월 검증 → 3개월 실전 고도화)",
       },
       {
-        en: "Designed and implemented the full-stack system across exam authoring, submissions, role-based access, AI-assisted rubric evaluation, and result review using Next.js, PostgreSQL/Supabase, Clerk, and an OpenAI-powered evaluation layer.",
-        ko: "시험 생성, 응시, 역할 기반 권한, AI 루브릭 평가, 결과 확인까지 전체 시스템을 Next.js, PostgreSQL/Supabase, Clerk 및 OpenAI 기반 평가 계층으로 구현했습니다.",
+        en: "Operated across 4 universities (live exams at Hongik, Dongguk, and Hanyang Universities; coursework at Korea University, including MBA courses), supporting 441 cumulative attempts with 3/3 (100%) instructor reuse.",
+        ko: "4개 대학(홍익대·동국대·한양대 실제 시험, 고려대 과제) 실전 수업·MBA 환경 운영: 누적 441회 응시 · 교수자 재사용률 3/3(100%) 기록",
       },
       {
-        en: "Partnered with the business-development co-founder and instructors to convert field requirements into product features and operated the service in live university exam environments.",
-        ko: "사업개발 공동창업자 및 교수자와 협업해 현장 요구사항을 제품 기능으로 전환하고 실제 대학 시험 환경에서 서비스를 운영했습니다.",
+        en: "Stabilized live academic exam operations with same-day incident resolution and 24-hour feedback iteration during a 53-student, 13-question Hanyang University midterm.",
+        ko: "한양대 53명·13문항 중간고사 당일 장애 해결 및 피드백 1일 내 반영 등 실전 시험 운영 안정화",
       },
       {
-        en: "Reduced grading work from approximately 10 hours to about 2 hours through automated rubric-based evaluation and structured feedback.",
-        ko: "자동 루브릭 평가와 구조화된 피드백을 통해 기존 약 10시간이 걸리던 채점 업무를 약 2시간으로 줄였습니다.",
+        en: "Designed a human-in-the-loop rubric evaluation workflow (AI pre-grading + evidence summary + instructor approval) to mitigate LLM misgrading and prompt-injection risks, reducing grading effort from ~10h to ~2h (~80%, instructor-reported).",
+        ko: "LLM 오채점·프롬프트 왜곡 리스크를 통제하는 교수자 루브릭 가채점 + 근거 요약 + 최종 승인 플로우 설계로 채점 업무 10시간 → 2시간(약 80%) 단축",
+      },
+    ],
+    compactBullets: [
+      {
+        en: "Built core E2E AI assessment SaaS (authoring, RBAC, AI rubric pre-grading, instructor approval) in <1 month; hardened for live exams in ~3 months.",
+        ko: "AI 평가 SaaS 핵심 E2E(출제·응시·권한·AI 가채점·승인) 설계·개발 (1개월 검증 → 3개월 실전 고도화)",
+      },
+      {
+        en: "Operated across 4 universities (Hongik, Dongguk, Hanyang, Korea Univ. / MBA): 441 cumulative attempts & 3/3 (100%) instructor reuse.",
+        ko: "4개 대학(홍익·동국·한양·고려) 실전 운영: 누적 441회 응시 · 교수자 재사용 3/3(100%)",
+      },
+      {
+        en: "Designed human-in-the-loop rubric evaluation with evidence summaries, reducing grading time from ~10h to ~2h (~80%, instructor-reported).",
+        ko: "교수자 루브릭 기반 가채점 + 최종 승인 플로우로 채점 업무 10시간 → 2시간(약 80%) 단축",
       },
     ],
   },
@@ -41,17 +103,17 @@ export const experience: ExperienceItem[] = [
 
 export const outcomes: Outcome[] = [
   {
-    id: "core-e2e",
-    value: METRICS.coreE2eWindow,
+    id: "universities",
+    value: `${METRICS.universitiesCount} / ${METRICS.cumulativeAttempts}`,
     label: {
-      en: "Core E2E flow shipped",
-      ko: "핵심 E2E 플로우 구현",
+      en: "Universities & cumulative live attempts",
+      ko: "운영 대학 · 누적 응시 수",
     },
     detail: {
-      en: "Quest-On · Initial validation · Individual ownership",
-      ko: "Quest-On · 초기 검증 · 개인 오너십",
+      en: `Quest-On · ${METRICS.instructorReuseRate} instructor reuse · Team adoption`,
+      ko: `Quest-On · 교수자 재사용률 ${METRICS.instructorReuseRate} · 팀 도입`,
     },
-    scope: "individual",
+    scope: "team",
   },
   {
     id: "grading",
@@ -61,21 +123,21 @@ export const outcomes: Outcome[] = [
       ko: "채점 업무 감소",
     },
     detail: {
-      en: `~${METRICS.gradingFromHours.replace("~", "")}h → ~${METRICS.gradingToHours.replace("~", "")}h · Product outcome`,
-      ko: `약 ${METRICS.gradingFromHours.replace("~", "")}시간 → ${METRICS.gradingToHours.replace("~", "")}시간 · 제품 성과`,
+      en: `~${METRICS.gradingFromHours.replace("~", "")}h → ~${METRICS.gradingToHours.replace("~", "")}h · Quest-On · Product outcome`,
+      ko: `약 ${METRICS.gradingFromHours.replace("~", "")}시간 → ${METRICS.gradingToHours.replace("~", "")}시간 · Quest-On · 제품 성과`,
     },
     scope: "product",
   },
   {
-    id: "pilots",
-    value: METRICS.academicPilots,
+    id: "dashpi-awards",
+    value: "3x 1st",
     label: {
-      en: "Universities in pilot operation",
-      ko: "파일럿 운영 대학",
+      en: "Minister's Award & Grand Prizes",
+      ko: "장관상 · 대상 3관왕",
     },
     detail: {
-      en: "Quest-On · Team adoption",
-      ko: "Quest-On · 팀 도입",
+      en: `DashPi / AIGO · ${METRICS.dashpiPythonTests} Python tests · Solo AI/Backend/Web/App Lead`,
+      ko: `DashPi / AIGO · Python 테스트 ${METRICS.dashpiPythonTests}개 · AI·백엔드·웹/앱 1인 리드`,
     },
     scope: "team",
   },
@@ -83,12 +145,12 @@ export const outcomes: Outcome[] = [
     id: "printer",
     value: METRICS.printerStudentsPerSemester,
     label: {
-      en: "Students using the operations system / semester",
+      en: "Students using campus ops / semester",
       ko: "학기당 운영 시스템 이용 학생",
     },
     detail: {
-      en: "3D printer operations · Product usage",
-      ko: "3D 프린터 운영 · 제품 사용",
+      en: "3D Printer Management System · ~2 yrs solo ops · Product usage",
+      ko: "3D 프린터 관리 시스템 · 약 2년 단독 운영 · 제품 사용",
     },
     scope: "product",
   },
@@ -135,121 +197,214 @@ export const awards: Award[] = [
     year: "2026",
     priority: 1,
     resume: true,
+    lead: {
+      en: "Minister's Award (Gold / 1st Place)",
+      ko: "GTEC Design & Engineering Fair",
+    },
+    detail: {
+      en: " — GTEC Design & Engineering Fair (Ministry of Trade, Industry and Resources, MOTIR) · DashPi/AIGO",
+      ko: " — 산업통상부 장관상 (금상 · 1위) · DashPi/AIGO",
+    },
     name: {
-      en: "Grand Prize — AI-based Gyeonggi Local Creator Startup Competition",
-      ko: "AI 기반 경기도형 로컬크리에이터 실전창업 경진대회 — 대상",
+      en: "Minister's Award (Gold / 1st Place) — GTEC Design & Engineering Fair (Ministry of Trade, Industry and Resources, MOTIR) · DashPi/AIGO",
+      ko: "GTEC Design & Engineering Fair — 산업통상부 장관상 (금상 · 1위) · DashPi/AIGO",
     },
   },
   {
     year: "2026",
     priority: 2,
     resume: true,
+    lead: {
+      en: "Grand Prize (1st Place, GBSA President's Award)",
+      ko: "경기도 지산학 미래성장페어 창업아이디어경진대회 (GAIA)",
+    },
+    detail: {
+      en: " — Gyeonggi Industry-Academia Future Growth Fair (GAIA) · DashPi/AIGO",
+      ko: " — 경기도경제과학진흥원장상 (대상 · 1위) · DashPi/AIGO",
+    },
     name: {
-      en: "AX Talent War — Top 10% AI Talent Selection",
-      ko: "AX 인재전쟁 — 상위 10% AI 인재 선정",
+      en: "Grand Prize (1st Place, GBSA President's Award) — Gyeonggi Industry-Academia Future Growth Fair (GAIA) · DashPi/AIGO",
+      ko: "경기도 지산학 미래성장페어 창업아이디어경진대회 (GAIA) — 경기도경제과학진흥원장상 (대상 · 1위) · DashPi/AIGO",
     },
   },
   {
     year: "2026",
     priority: 3,
     resume: true,
+    lead: {
+      en: "Grand Prize (1st Place, University President's Award)",
+      ko: "AI기반 경기도형 로컬크리에이터 실전창업 경진대회",
+    },
+    detail: {
+      en: " — AI-based Gyeonggi Local Creator Startup Competition · DashPi/AIGO",
+      ko: " — 경기과학기술대학교 총장상 (대상 · 1위) · DashPi/AIGO",
+    },
     name: {
-      en: "KTVF Startup Level Up Project — Top 12 Finalist",
-      ko: "KTVF Startup Level Up Project — Top 12 Finalist",
+      en: "Grand Prize (1st Place, University President's Award) — AI-based Gyeonggi Local Creator Startup Competition · DashPi/AIGO",
+      ko: "AI기반 경기도형 로컬크리에이터 실전창업 경진대회 — 경기과학기술대학교 총장상 (대상 · 1위) · DashPi/AIGO",
     },
   },
   {
-    year: "2025",
+    year: "2026",
     priority: 4,
     resume: true,
+    lead: {
+      en: "Excellence Award (2nd Place)",
+      ko: "경기과학기술대학교 G-창업리그",
+    },
+    detail: {
+      en: " — GTEC G-Startup League · Quest-On",
+      ko: " — 최우수상 (2위) · Quest-On",
+    },
     name: {
-      en: "SNAAC (Seoul National University Accelerator) — Final Round",
-      ko: "SNAAC(서울대 액셀러레이터) — 최종 라운드 진출",
+      en: "Excellence Award (2nd Place) — GTEC G-Startup League · Quest-On",
+      ko: "경기과학기술대학교 G-창업리그 — 최우수상 (2위) · Quest-On",
+    },
+  },
+  {
+    year: "2026",
+    priority: 5,
+    resume: true,
+    lead: {
+      en: "AX Talent War",
+      ko: "AX 인재전쟁",
+    },
+    detail: {
+      en: " (Top 10% AI Talent) · KTVF Startup Level Up Project (Top 12 Finalist) · Primer Preliminary Mentoring Team",
+      ko: " 상위 10% AI 인재 선정 · KTVF Startup Level Up Project Top 12 Finalist · Primer 예비 멘토링 팀 배정",
+    },
+    name: {
+      en: "AX Talent War (Top 10% AI Talent) · KTVF Startup Level Up Project (Top 12 Finalist) · Primer Preliminary Mentoring Team",
+      ko: "AX 인재전쟁 상위 10% AI 인재 선정 · KTVF Startup Level Up Project Top 12 Finalist · Primer 예비 멘토링 팀 배정",
     },
   },
   {
     year: "2025",
-    priority: 5,
+    priority: 6,
     resume: true,
+    lead: {
+      en: "SNAAC (SNU Accelerator) & Startup Express (Korea Univ.)",
+      ko: "SNAAC (서울대 액셀러레이터) · Startup Express (고려대)",
+    },
+    detail: {
+      en: " — Final Round",
+      ko: " 최종 라운드 진출",
+    },
     name: {
-      en: "Startup Express (Korea University) — Final Round",
-      ko: "Startup Express(고려대) — 최종 라운드 진출",
+      en: "SNAAC (SNU Accelerator) & Startup Express (Korea Univ.) — Final Round",
+      ko: "SNAAC (서울대 액셀러레이터) · Startup Express (고려대) 최종 라운드 진출",
+    },
+  },
+];
+
+export const compactAwards: CompactAward[] = [
+  {
+    year: "2026",
+    lead: {
+      en: "Minister's Award (Gold / 1st Place)",
+      ko: "GTEC Design & Engineering Fair",
+    },
+    detail: {
+      en: " — GTEC Design & Engineering Fair (MOTIR) · DashPi/AIGO",
+      ko: " — 산업통상부 장관상 (금상 · 1위) · DashPi/AIGO",
     },
   },
   {
-    year: "2019",
-    priority: 6,
-    resume: true,
-    name: {
-      en: "KoreaIT Academy — Web Service Development Competition 1st Place",
-      ko: "KoreaIT Academy — 웹 서비스 개발대회 1위",
+    year: "2026",
+    lead: {
+      en: "Grand Prize (1st Place, GBSA President's Award)",
+      ko: "경기도 지산학 미래성장페어 (GAIA)",
+    },
+    detail: {
+      en: " — Gyeonggi Future Growth Fair (GAIA) · DashPi/AIGO",
+      ko: " — 경기도경제과학진흥원장상 (대상 · 1위) · DashPi/AIGO",
+    },
+  },
+  {
+    year: "2026",
+    lead: {
+      en: "Grand Prize (1st Place, Univ. President's Award)",
+      ko: "AI기반 경기도형 로컬크리에이터 경진대회",
+    },
+    detail: {
+      en: " — AI Gyeonggi Local Creator Competition · DashPi/AIGO",
+      ko: " — 경기과학기술대학교 총장상 (대상 · 1위) · DashPi/AIGO",
+    },
+  },
+  {
+    year: "2026",
+    lead: {
+      en: "Excellence Award (2nd)",
+      ko: "경기과학기술대학교 G-창업리그",
+    },
+    detail: {
+      en: " — GTEC G-Startup League (Quest-On) · AX Talent War Top 10% · KTVF Top 12 · Primer Mentoring",
+      ko: " 최우수상 (2위 · Quest-On) · AX 인재전쟁 상위 10% · KTVF Top 12 · Primer 예비 멘토링",
     },
   },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
-    id: "core",
-    label: { en: "Core Engineering", ko: "핵심 엔지니어링" },
-    items: ["TypeScript", "JavaScript", "Python", "SQL"],
-  },
-  {
-    id: "product",
-    label: { en: "Product & Frontend", ko: "제품 · 프론트엔드" },
+    id: "core-frontend",
+    label: { en: "Core & Frontend", ko: "Core & Frontend" },
     items: [
+      "TypeScript",
+      "Python",
+      "SQL",
       "Next.js",
       "React",
-      "React Native / Expo",
+      "React Native (Expo)",
       "Tailwind CSS",
-      "Three.js",
     ],
+    resumeDisplay:
+      "TypeScript, Python, SQL · Next.js, React, React Native (Expo), Tailwind CSS",
   },
   {
-    id: "backend",
-    label: { en: "Backend & Data", ko: "백엔드 · 데이터" },
-    items: ["Node.js", "FastAPI", "PostgreSQL", "Supabase", "Convex", "Prisma"],
-  },
-  {
-    id: "ai",
-    label: { en: "Applied AI", ko: "Applied AI" },
+    id: "backend-ai",
+    label: { en: "Backend & AI", ko: "Backend & AI" },
     items: [
-      "LLM orchestration",
+      "FastAPI",
+      "Node.js",
+      "PostgreSQL (Supabase)",
+      "Prisma",
       "OpenAI API",
-      "Vercel AI SDK",
-      "Rubric-based evaluation",
+      "LLM Workflows & Eval",
+      "MCP",
+      "YOLO",
+      "ByteTrack",
     ],
+    resumeDisplay:
+      "FastAPI, Node.js, PostgreSQL (Supabase), Prisma · OpenAI API, LLM Workflows & Eval, MCP, YOLO, ByteTrack",
   },
   {
-    id: "ai-coding-tools",
-    label: { en: "AI Coding Tools", ko: "AI 코딩 도구" },
-    items: ["Cursor", "Claude Code", "Codex"],
-  },
-  {
-    id: "infra",
-    label: { en: "Infrastructure", ko: "인프라" },
-    items: ["Docker", "Vercel", "Git"],
-  },
-  {
-    id: "embedded",
-    label: { en: "Embedded / Edge", ko: "임베디드 · 엣지" },
+    id: "infra-ai-dev",
+    label: { en: "Infra & AI Dev", ko: "Infra & AI Dev" },
     items: [
-      "Raspberry Pi",
-      "C/C++",
-      "ESP8266",
-      "YOLO (working knowledge)",
-      "ByteTrack (working knowledge)",
+      "Railway",
+      "Vercel",
+      "Docker",
+      "GitHub Actions",
+      "Pytest",
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Orca (Multi-Agent)",
     ],
+    resumeDisplay:
+      "Railway, Vercel, Docker, GitHub Actions, Pytest · Claude Code, Codex, Cursor, Orca (Multi-Agent)",
   },
 ];
 
 export const ui = {
   en: {
-    eyebrow: "AI Product Engineer · Seoul, South Korea",
-    headline: "I turn real operational problems into deployed AI products.",
+    eyebrow: "Full-stack Engineer · Applied AI · Seoul, South Korea",
+    headline:
+      "I turn real operational problems into deployed software and AI systems.",
     description:
-      "I work end-to-end across problem scoping, system design, full-stack implementation, and production rollout. I built Quest-On for live university assessments and shipped operational software used by hundreds of students.",
+      "Full-stack Engineer specializing in Applied AI and end-to-end product execution—from commercial LMS (Mua Class) billing and workflows to Quest-On (4 universities, 441 attempts), DashPi/AIGO (Minister's Award), and campus ops used by ~400 students/semester.",
     availability:
-      "Interested in AI Product Engineering, Product Engineering, FDE, and AX opportunities.",
+      "Interested in Full-stack Engineering, Product Engineering, Applied AI, and AX opportunities.",
     hiring: "If you are hiring, reach out via email.",
     ctaPrimary: "View Selected Work",
     ctaResume: "View Resume",
@@ -267,7 +422,7 @@ export const ui = {
       contact: "Contact",
     },
     howNote:
-      "Use Cursor, Claude Code, and Codex to accelerate implementation and review while retaining explicit test, diff-review, and acceptance criteria.",
+      "Use Claude Code, Codex, Cursor, and Orca (Multi-Agent) to accelerate implementation and review while retaining explicit test, diff-review, and acceptance criteria.",
     labels: {
       problem: "Problem",
       users: "Users & stakeholders",
@@ -308,7 +463,7 @@ export const ui = {
     contactHeadline:
       "Have an operational problem that needs to become a working product?",
     contactBody:
-      "I’m interested in AI Product Engineering, Product Engineering, FDE, and AX opportunities.",
+      "I’m interested in Full-stack Engineering, Product Engineering, Applied AI, and AX opportunities.",
     emailMe: "Email me",
     viewGithub: "View GitHub",
     viewLinkedin: "View LinkedIn",
@@ -318,12 +473,13 @@ export const ui = {
     languageKo: "한국어",
   },
   ko: {
-    eyebrow: "AI 프로덕트 엔지니어 · 대한민국 서울",
-    headline: "현장의 운영 문제를 실제로 사용되는 AI 제품으로 만듭니다.",
+    eyebrow: "풀스택 개발자 · Applied AI · 대한민국 서울",
+    headline:
+      "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결합니다.",
     description:
-      "문제 범위 설정과 시스템 설계부터 풀스택 구현, 배포, 운영까지 직접 책임집니다. 대학 실제 시험에 사용된 Quest-On과 학기당 약 400명이 사용하는 운영 시스템을 개발했습니다.",
+      "상용 LMS(무아클래스) 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO), 학기당 약 400명이 사용하는 캠퍼스 운영 시스템까지 끝까지 책임집니다.",
     availability:
-      "AI 프로덕트 엔지니어, 프로덕트 엔지니어, FDE·AX 직무를 중심으로 기회를 찾고 있습니다.",
+      "풀스택 엔지니어, 프로덕트 엔지니어, Applied AI·AX 직무를 중심으로 기회를 찾고 있습니다.",
     hiring: "채용 중이라면 이메일로 연락 주세요.",
     ctaPrimary: "주요 프로젝트 보기",
     ctaResume: "이력서 보기",
@@ -341,7 +497,7 @@ export const ui = {
       contact: "연락",
     },
     howNote:
-      "Cursor·Claude Code·Codex로 구현·리뷰를 가속하되, 테스트·diff 검토·수락 기준은 명시적으로 유지합니다.",
+      "Claude Code·Codex·Cursor·Orca(Multi-Agent)로 구현·리뷰를 가속하되, 테스트·diff 검토·수락 기준은 명시적으로 유지합니다.",
     labels: {
       problem: "문제",
       users: "사용자 · 이해관계자",
@@ -380,9 +536,9 @@ export const ui = {
       product: "제품 성과",
     },
     contactHeadline:
-      "현장의 문제를 실제 작동하는 제품으로 바꾸는 엔지니어를 찾고 있나요?",
+      "현장의 문제를 실제 작동하는 소프트웨어와 AI 제품으로 바꾸는 엔지니어를 찾고 있나요?",
     contactBody:
-      "AI 프로덕트 엔지니어, 프로덕트 엔지니어, FDE·AX 직무를 중심으로 기회를 찾고 있습니다.",
+      "풀스택 엔지니어, 프로덕트 엔지니어, Applied AI·AX 직무를 중심으로 기회를 찾고 있습니다.",
     emailMe: "이메일 보내기",
     viewGithub: "GitHub 보기",
     viewLinkedin: "LinkedIn 보기",
@@ -396,25 +552,42 @@ export const ui = {
 export const resumeCopy = {
   en: {
     summary:
-      "AI Product Engineer and startup co-founder who turns operational problems into deployable AI products. Built Quest-On end-to-end and operated it in live university exam environments, reducing grading work by approximately 80% through automated rubric evaluation. Also shipped a campus operations system used by around 400 students per semester. Works primarily with TypeScript/Next.js, Python, PostgreSQL/Supabase, and LLM application systems.",
+      "Full-stack Engineer specializing in Applied AI and end-to-end product execution. Built and operated production systems spanning commercial LMS (Mua Class) billing and workflows, a university AI assessment SaaS (Quest-On; 4 universities, 441 live attempts, ~80% grading reduction), a Minister's Award-winning AI dashcam analysis platform (DashPi/AIGO), and a campus operations system used by ~400 students per semester. Core stack: TypeScript/Next.js, Python, PostgreSQL/Supabase, and production LLM systems.",
+    compactSummary:
+      "Full-stack Engineer specializing in Applied AI and end-to-end execution across commercial LMS billing (Mua Class), a live university AI assessment SaaS (Quest-On; 4 universities, 441 attempts), and a Minister's Award-winning AI accident-analysis platform (DashPi/AIGO).",
+    moreProjectsNote:
+      "Additional projects including GTEC Board (multi-tenant AI issue tracker · gtec-board.org) at justincho.dev",
+    educationCompactLine:
+      "Gyeonggi University of Science and Technology — Dept. of Design Engineering",
+    page2Label: "2 / 2 · Selected Projects & Awards",
     headings: {
-      summary: "SUMMARY",
-      experience: "EXPERIENCE",
-      projects: "SELECTED PROJECTS",
-      education: "EDUCATION",
-      skills: "TECHNICAL SKILLS",
-      awards: "AWARDS & SELECTIONS",
+      summary: "Summary",
+      experience: "Experience",
+      projects: "Selected Projects",
+      skills: "Technical Skills",
+      detailedSkills: "Core Skills",
+      honorsAndEducation: "Honors & Education",
+      education: "Education",
+      awards: "Awards & Selections",
     },
   },
   ko: {
     summary:
-      "현장의 운영 문제를 실제 배포 가능한 AI 제품으로 구현하는 AI 프로덕트 엔지니어이자 공동창업자입니다. Quest-On을 E2E로 설계·개발해 대학 실제 시험 환경에서 운영했으며, 자동 루브릭 평가를 통해 채점 업무를 약 80% 줄였습니다. 학기당 약 400명이 사용하는 캠퍼스 운영 시스템도 개발했으며, TypeScript/Next.js, Python, PostgreSQL/Supabase 및 LLM 응용 시스템을 주로 다룹니다.",
+      "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결하는 풀스택 개발자입니다. 상용 LMS(무아클래스) 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO)까지 문제 정의–설계·구현–AI 통합–실서비스 운영을 끝까지 책임져 왔습니다.",
+    compactSummary:
+      "상용 LMS(무아클래스), 4개 대학 실전 AI 평가 SaaS(Quest-On), 장관상 수상 AI 사고분석 플랫폼(DashPi/AIGO) 등 현장 문제를 풀스택 개발·AI 통합·운영까지 끝까지 해결하는 개발자입니다.",
+    moreProjectsNote:
+      "그 외 멀티테넌트 AI 이슈 트래커(GTEC Board · gtec-board.org) 등 전체 프로젝트: justincho.dev",
+    educationCompactLine: "경기과학기술대학교 디자인공학과",
+    page2Label: "2 / 2 · 주요 프로젝트 및 수상",
     headings: {
       summary: "소개",
       experience: "경력",
       projects: "주요 프로젝트",
+      skills: "기술 스택",
+      detailedSkills: "핵심 기술",
+      honorsAndEducation: "수상 및 학력",
       education: "학력",
-      skills: "기술",
       awards: "수상 및 선정",
     },
   },

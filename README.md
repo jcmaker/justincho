@@ -1,6 +1,6 @@
 # Justin Cho — Portfolio
 
-Personal portfolio and resume site for **Justin Cho / 조준형**, positioned as an **AI Product Engineer**.
+Personal portfolio and resume site for **Justin Cho / 조준형**, positioned as a **Full-stack Engineer · Applied AI**.
 
 Live: [justincho.dev](https://justincho.dev/)
 
@@ -56,9 +56,10 @@ npm run resume:verify
 
 Outputs:
 
-- `public/justin-cho-resume.pdf`
-- `public/justin-cho-resume-ko.pdf`
-- `public/resume.html` / `public/resume-ko.html` (print sources)
+- `public/justin-cho-resume.pdf` (1-page EN)
+- `public/justin-cho-resume-ko.pdf` (1-page KO)
+- `public/justin-cho-resume-ko-2p.pdf` (2-page detailed KO)
+- `public/resume.html` / `public/resume-ko.html` / `public/resume-ko-2p.html` (print sources)
 
 ## Locales
 

@@ -132,7 +132,23 @@ export default async function ProjectPage({
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 font-medium transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Github size={18} aria-hidden />
-                {ui.labels.viewCode}
+                {project.links.githubSecondary
+                  ? project.links.github.replace("https://github.com/", "")
+                  : ui.labels.viewCode}
+              </a>
+            ) : null}
+            {project.links.githubSecondary ? (
+              <a
+                href={project.links.githubSecondary}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 font-medium transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Github size={18} aria-hidden />
+                {project.links.githubSecondary.replace(
+                  "https://github.com/",
+                  "",
+                )}
               </a>
             ) : null}
           </div>
@@ -402,6 +418,18 @@ export default async function ProjectPage({
                     className="underline underline-offset-4 hover:text-white"
                   >
                     {project.links.github}
+                  </a>
+                </li>
+              ) : null}
+              {project.links.githubSecondary ? (
+                <li>
+                  <a
+                    href={project.links.githubSecondary}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-white"
+                  >
+                    {project.links.githubSecondary}
                   </a>
                 </li>
               ) : null}
