@@ -6,10 +6,10 @@ Policy: only **Confirmed/public** values may appear on the website or PDFs. Conf
 
 | Claim | Value | Scope | Source | Status |
 |---|---|---|---|---|
-| GlowUpRizz role & tenure | Full-stack Engineer (`풀스택 개발자`), Seoul, Sep 2026 – Present (`2026.09 – 현재`) | Individual | Owner confirmation (2026-12-13) | Confirmed/public |
-| `rizz-lms` recurring billing-date updates | Pre-launch catch of missed-billing defect; deployed with `0 ERROR` logs in production | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
-| `rizz-lms` refund estimation & migration | Auto refund estimation (359 lifetime & 219 3-month accounts); `601 ACTIVE` enrollment migration; 245 course resources registered with 0 errors | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
-| `rizz-lms` admin UX & quest automation | `Cmd+K` navigation (`+0.7KB gzip`, 0 server requests for menu search); 4 table-UX PRs (row height `228px → 106px`); tiered-reward quest verification (`40/41` auto-approved) | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
+| GlowUpRizz role & tenure | Developer (`개발자`), Seoul, Sep 2026 – Present (`2026.09 – 현재`) | Individual | Owner confirmation (2026-12-13) | Confirmed/public |
+| Mua Class (`무아클래스`) recurring billing-date updates | Pre-launch catch of missed-billing defect; deployed with `0 ERROR` logs in production | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
+| Mua Class (`무아클래스`) refund estimation & migration | Auto refund estimation (359 lifetime & 219 3-month accounts); `601 ACTIVE` enrollment migration; 245 course resources registered with 0 errors | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
+| Mua Class (`무아클래스`) admin UX & quest automation | `Cmd+K` navigation (`+0.7KB gzip`, 0 server requests for menu search); 4 table-UX PRs (row height `228px → 106px`); tiered-reward quest verification (`40/41` auto-approved) | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
 | `rizz-shorts` internal automation tool | Built solo & migrated to company infra; resolved Railway IP-based YouTube blocks via dedicated static proxy | Individual / production | Owner confirmation (2026-12-13) | Confirmed/public |
 | Quest-On universities | 4 universities (live exams at Hongik, Dongguk, Hanyang Univ.; coursework at Korea Univ., incl. MBA courses) | Team / product | Owner confirmation (2026-12-13) | Confirmed/public |
 | Quest-On cumulative attempts | 441 cumulative attempts | Team / product | Owner confirmation (2026-12-13) | Confirmed/public |
@@ -40,6 +40,7 @@ Policy: only **Confirmed/public** values may appear on the website or PDFs. Conf
 | Zero downtime / 무중단 | Previously claimed | Ops | No monitoring evidence | **Excluded** |
 | Justin sales ownership ("securing pilots") | Previously claimed | Individual | BD co-founder owns outreach | **Excluded** |
 | Private PII (phone, home address, DOB) | Private | Individual | Public resume/site privacy policy | **Excluded** from public web/PDF |
+| Internal LMS repo name (`rizz-lms`) | Use official product name `무아클래스` / `Mua Class` | Individual / company | Owner feedback (2026-12-13) | **Excluded** from public web/PDF |
 | Campus-wide printer adoption % | Unspecified reduction claims | — | No measured % | **Excluded** |
 
 ## Attribution rules

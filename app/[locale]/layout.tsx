@@ -36,7 +36,7 @@ export async function generateMetadata({
     : `${PROFILE.nameEn} — ${PROFILE.titleEn}`;
   const description = isKo
     ? "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결하는 풀스택 개발자 조준형의 포트폴리오입니다."
-    : "Full-stack Engineer specializing in Applied AI and end-to-end product execution across commercial LMS, AI assessment, computer vision, and operations.";
+    : "Full-stack Engineer specializing in Applied AI and end-to-end product execution across commercial LMS (Mua Class), AI assessment, computer vision, and operations.";
 
   return {
     title,

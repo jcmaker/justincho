@@ -59,8 +59,10 @@ test("experience lists GlowUpRizz first and Quest-On second with Lead Product En
 
   const glowEn = t(experience[0].title, "en");
   const glowKo = t(experience[0].title, "ko");
-  assert.match(glowEn, /GlowUpRizz/);
-  assert.match(glowKo, /글로우업리즈/);
+  assert.equal(glowEn, "GlowUpRizz — Developer");
+  assert.equal(glowKo, "글로우업리즈 (GlowUpRizz) — 개발자");
+  assert.match(t(experience[0].bullets[0], "en"), /Mua Class/);
+  assert.match(t(experience[0].bullets[0], "ko"), /무아클래스/);
 
   const questEn = t(experience[1].title, "en");
   const questKo = t(experience[1].title, "ko");
@@ -102,6 +104,7 @@ test("verified Dec 2026 metrics and strict exclusion guards", () => {
   assert.doesNotMatch(blob, /10-2026-0127370/);
   assert.doesNotMatch(blob, /1999\.06/);
   assert.doesNotMatch(blob, /KoreaIT Academy/);
+  assert.doesNotMatch(blob, /rizz-lms/i);
 });
 
 test("Quest-On narrative separates core E2E from hardening", () => {

@@ -11,8 +11,8 @@ export const experience: ExperienceItem[] = [
   {
     id: "glowuprizz",
     title: {
-      en: "GlowUpRizz — Full-stack Engineer",
-      ko: "글로우업리즈 (GlowUpRizz) — 풀스택 개발자",
+      en: "GlowUpRizz — Developer",
+      ko: "글로우업리즈 (GlowUpRizz) — 개발자",
     },
     when: {
       en: "Seoul, Korea · Sep 2026 – Present",
@@ -20,8 +20,8 @@ export const experience: ExperienceItem[] = [
     },
     bullets: [
       {
-        en: "Engineered and shipped core billing and operational features for a production LMS (rizz-lms), catching and fixing a missed-billing defect prior to launching per-student recurring billing-date updates (0 ERROR logs in production).",
-        ko: "상용 LMS(rizz-lms) 핵심 결제·운영 기능 개발 및 프로덕션 배포: 정기결제 수강생별 결제일 변경 기능 배포 전 결제 누락 결함을 사전 차단해 앱 로그 ERROR 0건으로 안정 배포",
+        en: "Engineered and shipped core billing and operational features for a production LMS (Mua Class), catching and fixing a missed-billing defect prior to launching per-student recurring billing-date updates (0 ERROR logs in production).",
+        ko: "상용 LMS(무아클래스) 핵심 결제·운영 기능 개발 및 프로덕션 배포: 정기결제 수강생별 결제일 변경 기능 배포 전 결제 누락 결함을 사전 차단해 앱 로그 ERROR 0건으로 안정 배포",
       },
       {
         en: "Implemented automated refund-estimation logic from business rules (359 lifetime & 219 3-month accounts), ran live enrollment migration scripts (601 ACTIVE enrollments), and registered 245 course resources with zero errors.",
@@ -257,7 +257,7 @@ export const ui = {
     headline:
       "I turn real operational problems into deployed software and AI systems.",
     description:
-      "Full-stack Engineer specializing in Applied AI and end-to-end product execution—from commercial LMS billing and workflows to Quest-On (4 universities, 441 attempts), DashPi/AIGO (Minister's Award), and campus ops used by ~400 students/semester.",
+      "Full-stack Engineer specializing in Applied AI and end-to-end product execution—from commercial LMS (Mua Class) billing and workflows to Quest-On (4 universities, 441 attempts), DashPi/AIGO (Minister's Award), and campus ops used by ~400 students/semester.",
     availability:
       "Interested in Full-stack Engineering, Product Engineering, Applied AI, and AX opportunities.",
     hiring: "If you are hiring, reach out via email.",
@@ -332,7 +332,7 @@ export const ui = {
     headline:
       "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결합니다.",
     description:
-      "상용 LMS 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO), 학기당 약 400명이 사용하는 캠퍼스 운영 시스템까지 끝까지 책임집니다.",
+      "상용 LMS(무아클래스) 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO), 학기당 약 400명이 사용하는 캠퍼스 운영 시스템까지 끝까지 책임집니다.",
     availability:
       "풀스택 엔지니어, 프로덕트 엔지니어, Applied AI·AX 직무를 중심으로 기회를 찾고 있습니다.",
     hiring: "채용 중이라면 이메일로 연락 주세요.",
@@ -407,7 +407,7 @@ export const ui = {
 export const resumeCopy = {
   en: {
     summary:
-      "Full-stack Engineer specializing in Applied AI and end-to-end product execution. Built and operated production systems spanning commercial LMS billing and workflows, a university AI assessment SaaS (Quest-On; 4 universities, 441 live attempts, ~80% grading reduction), a Minister's Award-winning AI dashcam analysis platform (DashPi/AIGO), and a campus operations system used by ~400 students per semester. Core stack: TypeScript/Next.js, Python, PostgreSQL/Supabase, and production LLM systems.",
+      "Full-stack Engineer specializing in Applied AI and end-to-end product execution. Built and operated production systems spanning commercial LMS (Mua Class) billing and workflows, a university AI assessment SaaS (Quest-On; 4 universities, 441 live attempts, ~80% grading reduction), a Minister's Award-winning AI dashcam analysis platform (DashPi/AIGO), and a campus operations system used by ~400 students per semester. Core stack: TypeScript/Next.js, Python, PostgreSQL/Supabase, and production LLM systems.",
     headings: {
       summary: "SUMMARY",
       experience: "EXPERIENCE",
@@ -419,7 +419,7 @@ export const resumeCopy = {
   },
   ko: {
     summary:
-      "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결하는 풀스택 개발자입니다. 상용 LMS 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO), 학기당 약 400명이 사용하는 캠퍼스 운영 시스템까지 문제 정의–설계·구현–AI 통합–실서비스 운영을 끝까지 책임져 왔습니다. TypeScript/Next.js, Python, PostgreSQL/Supabase, LLM 응용 시스템을 주력으로 다룹니다.",
+      "현장의 운영 문제를 실제 배포 가능한 소프트웨어와 AI 시스템으로 해결하는 풀스택 개발자입니다. 상용 LMS(무아클래스) 결제·운영 시스템 개발부터 4개 대학 실전 시험에서 운영된 AI 평가 SaaS(Quest-On), 장관상·대상 수상 AI 사고분석 플랫폼(DashPi/AIGO), 학기당 약 400명이 사용하는 캠퍼스 운영 시스템까지 문제 정의–설계·구현–AI 통합–실서비스 운영을 끝까지 책임져 왔습니다. TypeScript/Next.js, Python, PostgreSQL/Supabase, LLM 응용 시스템을 주력으로 다룹니다.",
     headings: {
       summary: "소개",
       experience: "경력",

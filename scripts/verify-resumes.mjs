@@ -9,7 +9,8 @@ const files = [
     mustInclude: [
       "Justin Cho",
       "Full-stack Engineer · Applied AI",
-      "GlowUpRizz",
+      "GlowUpRizz — Developer",
+      "Mua Class",
       "Quest-On",
       "Lead Product Engineer",
       "DashPi / AIGO",
@@ -42,6 +43,8 @@ const files = [
       "KoreaIT Academy",
       "1999.06",
       "github.com/jcmaker/GtecBoard",
+      "rizz-lms",
+      "GlowUpRizz — Full-stack Engineer",
     ],
   },
   {
@@ -49,7 +52,8 @@ const files = [
     mustInclude: [
       "조준형",
       "풀스택 개발자 · Applied AI",
-      "글로우업리즈 (GlowUpRizz)",
+      "글로우업리즈 (GlowUpRizz) — 개발자",
+      "무아클래스",
       "Quest-On",
       "리드 프로덕트 엔지니어",
       "DashPi / AIGO",
@@ -83,6 +87,8 @@ const files = [
       "KoreaIT Academy",
       "1999.06",
       "github.com/jcmaker/GtecBoard",
+      "rizz-lms",
+      "글로우업리즈 (GlowUpRizz) — 풀스택 개발자",
     ],
   },
 ];
